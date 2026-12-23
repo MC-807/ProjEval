@@ -54,3 +54,24 @@ dialog .trace .scroll{max-height:40vh}
 .briefLine strong{color:var(--accent)}
 @media(max-width:580px){.briefLine{grid-template-columns:1fr;gap:4px}.intakeHelp button{padding:3px}.prompt button,.prompt select{padding:7px 5px}}
 @media print{.briefLine{break-inside:avoid}}
+
+.updateBar{display:flex;width:100%;align-items:center;justify-content:flex-start;gap:14px;padding:12px 16px;margin:0 0 16px;border-radius:12px;text-align:left;white-space:normal;font-size:13px;color:var(--ink)}
+.updateBar strong,.updateBar b{color:var(--accent);white-space:nowrap}
+.updateBar strong{background:var(--pale);border-radius:6px;padding:3px 8px;font-weight:600}
+.updateBar b{margin-left:auto;display:flex;align-items:center;gap:4px}
+.updateBar span{overflow-wrap:anywhere}
+.updates h3{margin:18px 0 10px}.updates ul{padding-left:20px}.updates li{margin:9px 0}.updates li::marker{color:var(--accent)}
+.updates details{margin:8px 0;padding:12px 16px;border-radius:10px}.updates summary{font-size:14px}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin:18px 0 0}
+.steps strong{display:flex;align-items:center;gap:10px}.steps span{color:var(--accent);background:var(--pale);border-radius:50%;width:26px;text-align:center;line-height:26px}
+.steps p{font-size:13px;margin:7px 0 0 36px}
+.exampleItem{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:17px 0;border-top:1px solid var(--line)}
+.exampleItem:last-child{padding-bottom:0}.exampleItem p{color:var(--ink)}.exampleItem button{color:var(--accent)}
+@media(max-width:950px){.steps{grid-template-columns:1fr;gap:15px}}
+@media(max-width:660px){
+ .updateBar{display:grid;grid-template-columns:1fr auto;gap:7px;padding:12px 14px;margin-bottom:12px}
+ .updateBar strong{justify-self:start}.updateBar span{grid-column:1/-1;grid-row:2}
+ .exampleItem{align-items:flex-start;flex-direction:column;gap:12px}
+ .hero .prompt textarea{height:92px}.hero .wave{opacity:.18}
+ .hero .spread .row{width:100%;justify-content:space-between}.hero .spread .text{padding:2px 0;font-size:13px}
+}

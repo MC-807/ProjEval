@@ -12,7 +12,16 @@ archive=check_output(['git','archive','--format=zip','refs/tags/'+tag],cwd=root)
 with zipfile.ZipFile(io.BytesIO(archive)) as z:
     assert z.testzip() is None
     page=z.read('index.html')
-    assert tag.encode() in page
+    log=z.read('CHANGELOG.md').decode('utf-8')
+    latest=re.search(r'^## (v\d+\.\d+\.\d+)\s*$',log,re.M)
+    if not latest or latest[1]!=tag:
+        raise SystemExit('标签与 CHANGELOG.md 最新版本不一致，请先填写本次更新。')
+    if 'site/updates.js' in z.namelist() or tuple(map(int,tag[1:].split('.'))) >= (0,4,1):
+        from build import updates_script
+        if updates_script(log).strip().encode('utf-8') not in page:
+            raise SystemExit('网页更新记录与 CHANGELOG.md 不一致，请重新运行 python build.py。')
+    elif tag.encode() not in page:
+        raise SystemExit('旧版首页缺少当前标签。')
     for name,data in [('index.html',page),('ProjEval-'+tag+'.zip',archive),('CHANGELOG.md',z.read('CHANGELOG.md'))]:
         dest=out/name
         if dest.exists() and dest.read_bytes()!=data:

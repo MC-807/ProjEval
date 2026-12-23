@@ -1,6 +1,6 @@
 # ProjEval · 项目可行性研究
 
-[在线使用](https://mc-807.github.io/ProjEval/) · [版本记录](CHANGELOG.md) · [部署说明](PUBLISH.md)
+[在线使用](https://mc-807.github.io/ProjEval/) · [使用说明](#快速试用) · [版本记录](CHANGELOG.md) · [部署说明](PUBLISH.md)
 
 ProjEval 把市场需求、场地、设备、用工和工期放在同一份项目方案中。调整首年订单量时，可以同时查看销量、现金流、资金缺口和回收期的变化。报告会分别列出财务条件与待核实的项目依据。
 
@@ -8,7 +8,11 @@ ProjEval 把市场需求、场地、设备、用工和工期放在同一份项�
 
 离线使用时，下载根目录的 `index.html`，用现代浏览器打开即可使用。页面包含运行资源，基础功能离线可用，无需账户或外部接口。
 
-## v0.4.0 一键生成
+## v0.4.1 本次更新
+
+工作台顶部显示本版摘要，点击“更新记录”可以查看历次变化。点击“使用说明与示例”打开三步指南，在咖啡店、工厂扩产、软件订阅中选择任一示例，点击“填入工作台”后再生成。示例为虚拟数据，均可修改。
+
+## 一键生成
 
 在工作台点击“试用咖啡店示例”，然后选择“一键生成方案”。每日 150 杯、全年营业 300 天折算为年设计销量 45,000 杯。首年实际测算销量还要考虑投产负荷和市场需求。单价与单位成本在核对时以元显示，项目金额以万元计。
 
@@ -50,7 +54,7 @@ ProjEval 把市场需求、场地、设备、用工和工期放在同一份项�
 
 `site/` 为分文件源码，`python build.py` 将其打包到根目录 `index.html`。应从根目录打开成品，以便导出脱离站点仍可用的交互报告。已打包页面可直接发布。
 
-运行 `node tests/finance.cjs`、`node tests/research.cjs` 和 `node tests/generation.cjs` 可检查财务、可研和方案生成模块，无需安装额外依赖。浏览器测试 `node tests/browser.cjs` 和 `node tests/delivery.cjs` 需要 Playwright 和 Edge。按需设置环境变量 `TEST_XLSX`、`TEST_PDF` 和 `EDGE_PATH`。不提供样本时跳过本地样本核对。
+运行 `node tests/finance.cjs`、`node tests/research.cjs` 和 `node tests/generation.cjs` 可检查财务、可研和方案生成模块，无需安装额外依赖。浏览器测试 `node tests/browser.cjs`、`node tests/delivery.cjs` 和 `node tests/help.cjs` 需要 Playwright 和 Edge。按需设置环境变量 `TEST_XLSX`、`TEST_PDF` 和 `EDGE_PATH`。不提供样本时跳过本地样本核对。
 
 ## 依赖
 

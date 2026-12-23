@@ -54,7 +54,28 @@ dialog .trace .scroll{max-height:40vh}
 .briefLine{display:grid;grid-template-columns:90px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 .briefLine strong{color:var(--accent)}
 @media(max-width:580px){.briefLine{grid-template-columns:1fr;gap:4px}.intakeHelp button{padding:3px}.prompt button,.prompt select{padding:7px 5px}}
-@media print{.briefLine{break-inside:avoid}}</style></head>
+@media print{.briefLine{break-inside:avoid}}
+
+.updateBar{display:flex;width:100%;align-items:center;justify-content:flex-start;gap:14px;padding:12px 16px;margin:0 0 16px;border-radius:12px;text-align:left;white-space:normal;font-size:13px;color:var(--ink)}
+.updateBar strong,.updateBar b{color:var(--accent);white-space:nowrap}
+.updateBar strong{background:var(--pale);border-radius:6px;padding:3px 8px;font-weight:600}
+.updateBar b{margin-left:auto;display:flex;align-items:center;gap:4px}
+.updateBar span{overflow-wrap:anywhere}
+.updates h3{margin:18px 0 10px}.updates ul{padding-left:20px}.updates li{margin:9px 0}.updates li::marker{color:var(--accent)}
+.updates details{margin:8px 0;padding:12px 16px;border-radius:10px}.updates summary{font-size:14px}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin:18px 0 0}
+.steps strong{display:flex;align-items:center;gap:10px}.steps span{color:var(--accent);background:var(--pale);border-radius:50%;width:26px;text-align:center;line-height:26px}
+.steps p{font-size:13px;margin:7px 0 0 36px}
+.exampleItem{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:17px 0;border-top:1px solid var(--line)}
+.exampleItem:last-child{padding-bottom:0}.exampleItem p{color:var(--ink)}.exampleItem button{color:var(--accent)}
+@media(max-width:950px){.steps{grid-template-columns:1fr;gap:15px}}
+@media(max-width:660px){
+ .updateBar{display:grid;grid-template-columns:1fr auto;gap:7px;padding:12px 14px;margin-bottom:12px}
+ .updateBar strong{justify-self:start}.updateBar span{grid-column:1/-1;grid-row:2}
+ .exampleItem{align-items:flex-start;flex-direction:column;gap:12px}
+ .hero .prompt textarea{height:92px}.hero .wave{opacity:.18}
+ .hero .spread .row{width:100%;justify-content:space-between}.hero .spread .text{padding:2px 0;font-size:13px}
+}</style></head>
 <body><script id="seedData"></script><aside id="side"></aside><div id="main"><header id="top"></header><main id="page"></main></div>
 <dialog id="modal"></dialog><div id="toast" role="status"></div><input id="upload" type="file" multiple accept=".xlsx,.docx,.pdf,.txt,.csv,.json" hidden>
 <script>
@@ -24202,6 +24223,46 @@ function reviewTable(q){
  '<div class="trace">'+table(rows)+'</div>'
 }
 </script><script>
+// Generated from CHANGELOG.md by build.py
+const releases=[{"version": "v0.4.1", "notes": ["首页新增更新说明和三步使用指南，可直接试用三个行业示例。", "选择咖啡店、工厂扩产或软件订阅示例即可填入项目描述。每个示例都列出一项可以自己核对的结果。", "点击首页的更新摘要可查看各版变化。版本记录随网页打包，离线也能打开。"]}, {"version": "v0.4.0", "notes": ["工作台支持文字描述与多份普通文档联合导入，按来源核对冲突。修正“每天卖 150 杯，全年营业 300 天”沿用模板销量的问题。", "关键参数展示换算依据、文件名或工作表、PDF 页码与待核实估算。补充默认营业天数和金额单位提醒。", "新增决策摘要、单因素风险排序、盈亏平衡日销量及单项目标改善试算。按网格约束比较最多三组候选，保留原方案。", "一键打包 Word、Excel、独立交互网页和摘要文本。新增混合资料导入、交付包解压和离线回读测试。"]}, {"version": "v0.3.0", "notes": ["新增 10 章专业版、17 项工程版和可研资料编辑页。支持市场、政策、场址、技术、组织、环境与影响记录。", "需求预测可限制销量，设备、薪酬、选址费用和建设期联动投资及运营测算。支持备选场址比较、分期甘特图和外部净效益现值。", "评估结论分别列示资料缺口、项目障碍与财务条件。Word 和 Excel 支持可研参数回读，交互式 HTML 可独立再算。", "默认案例改为虚拟精密部件扩产项目。统一历史版本品牌与行业表述，保留旧版项目数据的迁移逻辑。"]}, {"version": "v0.2.0", "notes": ["新增历史 Excel 逐年对账。用配套的 2+4 年样本检查 14 张表、277 个缓存数值，绝对误差均未超过 0.005。其他工作簿不能直接套用这一结论。", "总预算约束会为建设期利息、流动资金预留金额。支持从描述提取回本期限、建设借款上限及内部收益率下限。", "Word 报告附带参数清单，支持读回并重新测算。Excel 和 Word 导出回读测试逐项比对原始示例参数。", "方案档案保留本机寻优偏好，备份导入在确认后生效。"]}, {"version": "v0.1.0", "notes": ["新增中文工作台、八类项目模板和两套生产线案例，支持手动填写、文字描述和文件导入。", "支持项目及资本金现金流、评价汇总、财务附表、6 项内部核验及历史 Excel 主要指标对账。", "支持压力测试、风险模拟、反求、多目标网格寻优和档案对比。", "支持本地离线运行、独立 HTML 报告、Word、Excel、PDF 打印和 JSON 备份。", "验证覆盖历史工作簿关键结果、八类模板和四种还本方式。浏览器测试包含 11 个页面、移动端和导入导出。外部模型和 GitHub 线上发布未实测。"]}];
+</script><script>
+'use strict';
+const examples=[
+ {name:'咖啡店开业',topic:'日销量换算',text:'南京咖啡店，总预算30万元，月租8000元，每天卖150杯，单价18元，全年营业300天，希望三年内回本',check:'核对年设计销量。每天 150 杯，营业 300 天，合计 45,000 杯。'},
+ {name:'工厂扩产',topic:'人员成本',text:'精密部件工厂扩产，建设投资1000万元，年产量10000件，单价750元，首年订单7200件，定员12人，人均年薪11万元',check:'核对年工资福利。12 人，每人年薪 11 万元，合计 132 万元。'},
+ {name:'软件订阅',topic:'收入测算',text:'企业软件订阅，建设投资180万元，年销量2000，单价1800元，单位成本260元，贷款比例30%，运营期6年',check:'查看 Excel 的“需求与销量”表。按软件模板首年 60% 负荷，预计售出 1,200 份订阅，收入 216 万元。'}
+];
+function updateBanner(){
+ const {version,notes}=releases[0];
+ return `<button class="updateBar" data-act="updates"><strong>${esc(version)} 本次更新</strong><span>${esc(notes[0])}</span><b>更新记录 ${icon('ChevronRight',15)}</b></button>`
+}
+function showUpdates(){
+ const [current,...past]=releases;
+ const items=entry=>'<ul>'+entry.notes.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>';
+ modal('版本更新记录',`<div class="updates"><h3>${esc(current.version)}　<span class="tag">当前版本</span></h3>${items(current)}
+ <h3>历史版本</h3>${past.map(entry=>'<details><summary>'+esc(entry.version)+'</summary>'+items(entry)+'</details>').join('')}</div>`);
+ $('modal').scrollTop=0
+}
+function quickGuide(){
+ const steps=[
+  ['写下项目需求','写清行业、预算、单价、销量和时间，金额带上单位。也可以用“导入资料”同时选择多份文件。'],
+  ['生成并核对','初次使用建议选标准模式，点击“一键生成方案”。检查换算结果和模板估算，遇到冲突先选择取值。'],
+  ['看结论，下载报告','确认后查看“决策摘要”和“备选方案”。点击“下载交付包”获取 Word、Excel、交互报告和摘要。']
+ ];
+ const walkthrough='<ol class="steps">'+steps.map(([name,tip],i)=>'<li><strong><span>'+(i+1)+'</span>'+name+'</strong><p>'+tip+'</p></li>').join('')+'</ol>';
+ const rows=examples.map((x,i)=>`<div class="exampleItem"><div><strong>${esc(x.name)}</strong>　<span class="tag">${x.topic}</span><p>${esc(x.text)}</p><small>${esc(x.check)}</small></div>${btn('填入工作台','example'+i,'ArrowRight','small')}</div>`).join('');
+ return panel('三步生成项目报告',walkthrough,btn('返回工作台','go0','House','text'))+
+  panel('选择一个示例','<p>以下为虚拟数据。填入后还可以修改，点击生成前不会改变当前方案。</p>'+rows)
+}
+function useExample(index){
+ const sample=examples[index];
+ if(desc.trim()&&desc!==sample.text&&!examples.some(x=>x.text===desc)&&!window.confirm('用示例替换工作台里尚未生成的描述？'))return;
+ desc=sample.text;
+ if(view!==0)render(0);
+ $('desc').value=desc;
+ $('desc').focus()
+}
+</script><script>
 'use strict';
 const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(x,n=2)=>Number.isFinite(x)?(Math.abs(x)<1e-8?0:x).toLocaleString('zh-CN',{minimumFractionDigits:n,maximumFractionDigits:n}):'—';
@@ -24229,7 +24290,7 @@ function save(){if(archive)return;try{localStorage.setItem(key,JSON.stringify({p
 function tell(t){let el=$('toast');el.textContent=t;el.className='show';clearTimeout(timer);timer=setTimeout(()=>el.className='',3500)}
 function modal(t,h){$('modal').innerHTML=`<div class="spread"><h2>${esc(t)}</h2>${btn('','close','X','icon')}</div>${h}`;if(!$('modal').open)$('modal').showModal()}
 function frame(){
- $('side').innerHTML=`<div class="brand"><svg viewBox="0 0 42 42" width="38" height="38"><rect width="42" height="42" rx="12" fill="#5944d1"/><path fill="#fff" d="M9 23l6-5v14H9zm9-5 6-5v19h-6zm9-6 6-5v25h-6z"/><path fill="#68e4c9" d="m8 12 7-5v7l-7 5z"/></svg><div>ProjEval<small>项目可行性研究</small></div>${btn('','menu','X','mobile icon')}</div>${btn('新建项目','new','Plus','new')}${[0,1,11,2,3,4,5,6,7,8,9,10].map(n=>{const [t,i]=pages[n];return (n===0?'<p>项目评估</p>':n===4?'<p>分析与决策</p>':n===7?'<p>工具与资料</p>':'')+btn(t,'go'+n,i,n===view?'on':'')}).join('')}<div class="grow"></div><div class="status">${icon('CircleCheck',15)}　${archive?'离线报告 · 临时修改':'v0.4.0 · 本地自动保存'}</div>`;
+ $('side').innerHTML=`<div class="brand"><svg viewBox="0 0 42 42" width="38" height="38"><rect width="42" height="42" rx="12" fill="#5944d1"/><path fill="#fff" d="M9 23l6-5v14H9zm9-5 6-5v19h-6zm9-6 6-5v25h-6z"/><path fill="#68e4c9" d="m8 12 7-5v7l-7 5z"/></svg><div>ProjEval<small>项目可行性研究</small></div>${btn('','menu','X','mobile icon')}</div>${btn('新建项目','new','Plus','new')}${[0,1,11,2,3,4,5,6,7,8,9,10].map(n=>{const [t,i]=pages[n];return (n===0?'<p>项目评估</p>':n===4?'<p>分析与决策</p>':n===7?'<p>工具与资料</p>':'')+btn(t,'go'+n,i,n===view?'on':'')}).join('')}<div class="grow"></div><div class="status">${icon('CircleCheck',15)}　${archive?'离线报告 · 临时修改':esc(releases[0].version)+' · 本地自动保存'}</div>`;
  $('top').innerHTML=`<div class="row">${btn('','menu','Menu','mobile icon')}<strong>${pages[view][0]}</strong><span class="crumb">　/　${esc(p.name.slice(0,26))}</span></div><div class="tools">${btn('反馈','feedback','MessageSquare','text desktop')}${btn('','dark',document.documentElement.classList.contains('dark')?'Sun':'Moon','icon')}${btn('保存方案','save','Save','small')}${btn('导出报告','export','Download','primary')}</div>`;
 }
 function chart(a,b=[],labels=[],kind='bar'){
@@ -24249,7 +24310,7 @@ function status(){
 }
 function home(){
  let wave=Array.from({length:24},(_,i)=>`<path d="M0 ${135+5*i}C250 ${120+i*4} 270 ${-96+7*i} 500 ${60+3*i}S780 ${118-9*i} 900 4"/>`).join('');
- return `<section class="hero"><svg class="wave" viewBox="0 0 900 250" preserveAspectRatio="none" fill="none" stroke="#c8d1ff" stroke-width="1">${wave}</svg><div class="spread"><h1>新建项目评估</h1>${btn('载入案例','new','Library','text')}</div><p>输入需求或同时导入多份资料，自动核对参数、比较方案并生成可研报告。</p><div class="prompt"><textarea id="desc" aria-label="项目描述" placeholder="例如，咖啡店预算30万，月租8000元，每天卖150杯，全年营业300天，单价18元，三年内回本">${esc(desc)}</textarea>${btn('导入资料','import','Upload','small')}<select id="mode" aria-label="生成模式">${opts(['极速模式','标准模式','专业模式'],mode)}</select>${btn('一键生成方案','generate','Sparkles','primary')}</div><div class="intakeHelp">支持 Word、Excel、PDF 和文本混合导入，资料在本机处理。${btn('试用咖啡店示例','coffee','','text')}</div></section>
+ return updateBanner()+`<section class="hero"><svg class="wave" viewBox="0 0 900 250" preserveAspectRatio="none" fill="none" stroke="#c8d1ff" stroke-width="1">${wave}</svg><div class="spread"><h1>新建项目评估</h1><div class="row">${btn('使用说明与示例','go9','BookOpen','text')}${btn('载入案例','new','Library','text')}</div></div><p>输入需求或同时导入多份资料，自动核对参数、比较方案并生成可研报告。</p><div class="prompt"><textarea id="desc" aria-label="项目描述" placeholder="例如，咖啡店预算30万，月租8000元，每天卖150杯，全年营业300天，单价18元，三年内回本">${esc(desc)}</textarea>${btn('导入资料','import','Upload','small')}<select id="mode" aria-label="生成模式">${opts(['极速模式','标准模式','专业模式'],mode)}</select>${btn('一键生成方案','generate','Sparkles','primary')}</div><div class="intakeHelp">支持 Word、Excel、PDF 和文本混合导入，资料在本机处理。${btn('试用咖啡店示例','coffee','','text')}</div></section>
  <div class="spread head"><div class="row"><h2>${esc(p.name)}</h2><span class="tag">${esc(p.mode)}</span></div><div class="row">${btn('编辑参数','go1','Settings2','text')}${btn('可研分析','go11','Layers','text')}${btn('查看报告','go2','ArrowRight','small')}</div></div>${kpis()}<div class="two">${panel('项目现金流',cashChart(),btn('逐年明细','tab11','ArrowUpRight','text'))}${panel('项目概览',[['总投资',fmt(m.total)+' 万元'],['资本金',fmt(m.capital)+' 万元'],['建设期 / 运营期',p.build+' 年 / '+p.years+' 年'],['折现率',p.discount+'%'],['最低偿债备付率',m.minDS==null?'不适用':fmt(m.minDS)+' 倍']].map(([t,v])=>`<div class="check"><small>${t}</small><strong>${v}</strong></div>`).join('')+`<div class="band">${esc(assessment(p,m,o).headline)} · ${status()}</div>`,btn('寻优','go5','Target','text'))}</div>${panel('快速试算',slider(),btn('对比方案','go6','Scale','text'))}`
 }
 function slider(){return `<p>调整单价查看净现值变化，原方案保持不变。年度收入覆盖值同步按比例试算。</p><div class="row"><input type="range" id="trial" min="-40" max="40" value="0" aria-label="售价变化"><strong id="trialVal">0%　净现值 ${fmt(m.npv)} 万元</strong>${btn('应用变化','applyTrial','','small')}</div>`}
@@ -24355,7 +24416,7 @@ function quiz(){
  panel('复核依据','<p>'+esc(p.source)+'</p><p>投资时点为'+esc(p.timing)+'，项目折现率 '+p.discount+'%，资本金折现率 '+p.eDiscount+'%。</p>',btn('导入工作簿','import','Upload','text'))
 }
 function guide(){
- return title('使用指南','所有演示数据都可以修改。',btn('体验历史案例','course','Calculator','primary'))+panel('第一次使用',`<div class="article"><h3>编制可研报告</h3><p>在“可研分析”里填写可获得需求、选址、设备和团队配置。专业版按企业投资项目结构分为 10 章，工程版展开为 17 个专题。核验状态是填报记录，系统未自动查证资料。调整后点击“应用并生成报告”。</p><h3>从已有资料开始</h3><p>在工作台直接点击一键生成，会评估当前参数。输入新描述时，写明行业、建设投资、单价、销量和时间。识别出行业将采用相应示例，否则采用通用模板。写明总预算时，系统自动为利息和流动资金预留额度。明确填写的建设投资保留原值。回本期限、借款比例上限、最低内部收益率可自动带入寻优。</p><h3>选择生成方式</h3><p>极速模式沿用未填写的假设；标准模式集中复核核心参数；专业模式需要先确认参数与来源。带有假设的结果仅供试算。切换项目可从档案撤销上一次载入。</p><h3>核对计算</h3><p>点击净现值或回收期查看代入明细。四年期简例的单价从 60 改为 50 后，净现值应从 267.95 变为 −49.04 万元。完整示例采用本地历史工作簿，静态与动态回收期基准为 5 年与 5.7 年。不同项目应按各自的评价基准复核。</p><h3>比较与交付</h3><p>报告首页可查看决策摘要、经营门槛与取值来源。“下载交付包”生成含 Word、Excel、交互网页和方案对比摘要的 ZIP。保存基准方案，在方案寻优中设置约束，采用新方案后打开方案对比。Excel 为可编辑的数值快照。交互报告可离线再算，JSON 备份包含档案。PDF 请在打印窗口选择另存为 PDF。</p><h3>文件与隐私</h3><p>支持本站 Excel 参数页、历史工作簿、JSON 备份，以及含文本的 Word、PDF、TXT、CSV。工作台可同时选择 10 份普通资料，与已填描述一起识别。每份最多 15 MB，合计 30 MB，文本总长 30 万字，PDF 最多 100 页。完整报告、本站备份及历史工作簿单独导入。扫描件需先转文字。冲突项须先选定。日销量按营业天数折算为年设计销量，首年销售仍受负荷与需求限制。数据在当前浏览器保存，清除缓存前请备份。智能助手需自行提供服务，仅点击发送才联网。</p></div>`)+panel('资料与许可','<p>结构参考 <a href="https://www.ndrc.gov.cn/xxgk/zcfb/ghxwj/202304/P020230407401908613786.pdf" target="_blank" rel="noopener">企业投资项目可行性研究报告编写参考大纲</a> 及 <a href="https://bclee012.github.io/project-financial-analysis/usage-guide.html" target="_blank" rel="noopener">公开财务评估工具说明</a>。图标 Lucide，文件处理 PDF.js、JSZip、docx。许可证见发布目录 vendor。</p>')
+ return title('使用指南','从项目描述开始，到交付报告。',btn('更新记录','updates','ClipboardCheck','small'))+quickGuide()+panel('详细说明',`<div class="article"><h3>编制可研报告</h3><p>在“可研分析”里填写可获得需求、选址、设备和团队配置。专业版按企业投资项目结构分为 10 章，工程版展开为 17 个专题。核验状态是填报记录，系统未自动查证资料。调整后点击“应用并生成报告”。</p><h3>从已有资料开始</h3><p>在工作台直接点击一键生成，会评估当前参数。输入新描述时，写明行业、建设投资、单价、销量和时间。识别出行业将采用相应示例，否则采用通用模板。写明总预算时，系统自动为利息和流动资金预留额度。明确填写的建设投资保留原值。回本期限、借款比例上限、最低内部收益率可自动带入寻优。</p><h3>选择生成方式</h3><p>极速模式沿用未填写的假设；标准模式集中复核核心参数；专业模式需要先确认参数与来源。带有假设的结果仅供试算。切换项目可从档案撤销上一次载入。</p><h3>核对计算</h3><p>点击净现值或回收期查看代入明细。四年期简例的单价从 60 改为 50 后，净现值应从 267.95 变为 −49.04 万元。完整示例采用本地历史工作簿，静态与动态回收期基准为 5 年与 5.7 年。不同项目应按各自的评价基准复核。</p><h3>比较与交付</h3><p>报告首页可查看决策摘要、经营门槛与取值来源。“下载交付包”生成含 Word、Excel、交互网页和方案对比摘要的 ZIP。保存基准方案，在方案寻优中设置约束，采用新方案后打开方案对比。Excel 为可编辑的数值快照。交互报告可离线再算，JSON 备份包含档案。PDF 请在打印窗口选择另存为 PDF。</p><h3>文件与隐私</h3><p>支持本站 Excel 参数页、历史工作簿、JSON 备份，以及含文本的 Word、PDF、TXT、CSV。工作台可同时选择 10 份普通资料，与已填描述一起识别。每份最多 15 MB，合计 30 MB，文本总长 30 万字，PDF 最多 100 页。完整报告、本站备份及历史工作簿单独导入。扫描件需先转文字。冲突项须先选定。日销量按营业天数折算为年设计销量，首年销售仍受负荷与需求限制。数据在当前浏览器保存，清除缓存前请备份。智能助手需自行提供服务，仅点击发送才联网。</p></div>`,btn('体验历史案例','course','Calculator','text'))+panel('资料与许可','<p>结构参考 <a href="https://www.ndrc.gov.cn/xxgk/zcfb/ghxwj/202304/P020230407401908613786.pdf" target="_blank" rel="noopener">企业投资项目可行性研究报告编写参考大纲</a> 及 <a href="https://bclee012.github.io/project-financial-analysis/usage-guide.html" target="_blank" rel="noopener">公开财务评估工具说明</a>。图标 Lucide，文件处理 PDF.js、JSZip、docx。许可证见发布目录 vendor。</p>')
 }
 
 
@@ -24396,6 +24457,7 @@ async function action(a){
  if(a==='demo')return apply(demoProject());
  let i=Number(a.match(/\d+$/)?.[0]);
  if(a.startsWith('go'))return render(i);
+ if(a.startsWith('example'))return useExample(i);
  if(a.startsWith('why'))return why(i);
  if(a.startsWith('tpl'))return apply(preset(Object.keys(templates)[i]),1);
  if(a.startsWith('tab')){tab=i;return render(3,false)}
@@ -24406,12 +24468,13 @@ async function action(a){
  case 'menu':$('side').classList.toggle('open');break;
  case 'dark':document.documentElement.classList.toggle('dark');localStorage.setItem('hc-dark',document.documentElement.classList.contains('dark'));frame();break;
  case 'feedback':modal('记录使用反馈','<p>反馈将下载到本机，可由你自行分享给项目维护者。</p><textarea id="feedback" rows="5" placeholder="操作步骤、遇到的问题、期望结果"></textarea>'+btn('下载反馈','feedbackFile','Download'));break;
- case 'feedbackFile':download('ProjEval反馈.txt','ProjEval v0.4.0\n'+$('feedback').value);$('modal').close();break;
+ case 'feedbackFile':download('ProjEval反馈.txt','ProjEval '+releases[0].version+'\n'+$('feedback').value);$('modal').close();break;
  case 'new':newDialog();break;
  case 'close':$('modal').close();break;
  case 'course':apply({...course,study:{format:'工程版'}});break;
  case 'simple':apply({...simple});break;
- case 'coffee':desc=$('desc').value='南京咖啡店，总预算30万元，月租8000元，每天卖150杯，单价18元，全年营业300天，希望三年内回本';$('desc').focus();break;
+ case 'coffee':useExample(0);break;
+ case 'updates':showUpdates();break;
  case 'resolve':resolveValues();break;
  case 'generate':mode=$('mode').value;desc=$('desc').value;if(desc.trim())startReview([{name:'项目描述',text:desc}]);else prepare(p);break;
  case 'reviewParams':editor=tempP;render(1);break;
