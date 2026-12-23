@@ -21,6 +21,6 @@ for(let x of optimize(course,defaults).options)assert.equal(x.q.price,course.pri
 near(calc({...course,price:reverse(course,'price','npv',0)}).npv,0);
 assert.equal(simulate(simple,defaults).loss,simulate(simple,defaults).loss);
 let p=readText('南京咖啡店，预算 50 万元，贷款比例 30%，5 年内回本',course);
-assert.equal(p.cap,50);assert.equal(p.loan,30);assert.equal(p.limit,5);assert.equal(p.industry,'餐饮门店');
+near(calc(p).total,50,.0001);assert.equal(p.constraints.budget,50);assert.equal(p.constraints.maxPay,5);assert.ok(optimize(p,{...defaults,...p.constraints}).options.every(z=>z.m.total<=50.0001));assert.equal(p.loan,30);assert.equal(p.limit,5);assert.equal(p.industry,'餐饮门店');
 assert.equal(checks({...course,limit:3},m)[2].pass,false);
 assert.equal(readText('总投资 8,152.95 万元，其中建设投资 6,008.00 万元',course).cap,6008);assert.equal(readText('咖啡店，每天150杯，客单价30元，月租金1万元',course).fixed,12);console.log('通过：四年期简例与完整工作簿、8 类模板 × 4 种还本、内部平衡、约束、反求、模拟及中文描述。');

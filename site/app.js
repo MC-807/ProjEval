@@ -25,7 +25,7 @@ function save(){if(archive)return;try{localStorage.setItem(key,JSON.stringify({p
 function tell(t){let el=$('toast');el.textContent=t;el.className='show';clearTimeout(timer);timer=setTimeout(()=>el.className='',3500)}
 function modal(t,h){$('modal').innerHTML=`<div class="spread"><h2>${esc(t)}</h2>${btn('','close','X','icon')}</div>${h}`;if(!$('modal').open)$('modal').showModal()}
 function frame(){
- $('side').innerHTML=`<div class="brand"><svg viewBox="0 0 42 42" width="38" height="38"><rect width="42" height="42" rx="12" fill="#5944d1"/><path fill="#fff" d="M9 23l6-5v14H9zm9-5 6-5v19h-6zm9-6 6-5v25h-6z"/><path fill="#68e4c9" d="m8 12 7-5v7l-7 5z"/></svg><div>ProjEval<small>项目财务评估</small></div>${btn('','menu','X','mobile icon')}</div>${btn('新建项目','new','Plus','new')}${pages.map(([t,i],n)=>(n===0?'<p>项目评估</p>':n===4?'<p>分析与决策</p>':n===7?'<p>工具与资料</p>':'')+btn(t,'go'+n,i,n===view?'on':'')).join('')}<div class="grow"></div><div class="status">${icon('CircleCheck',15)}　${archive?'离线报告 · 临时修改':'v0.1.0 · 本地自动保存'}</div>`;
+ $('side').innerHTML=`<div class="brand"><svg viewBox="0 0 42 42" width="38" height="38"><rect width="42" height="42" rx="12" fill="#5944d1"/><path fill="#fff" d="M9 23l6-5v14H9zm9-5 6-5v19h-6zm9-6 6-5v25h-6z"/><path fill="#68e4c9" d="m8 12 7-5v7l-7 5z"/></svg><div>ProjEval<small>项目财务评估</small></div>${btn('','menu','X','mobile icon')}</div>${btn('新建项目','new','Plus','new')}${pages.map(([t,i],n)=>(n===0?'<p>项目评估</p>':n===4?'<p>分析与决策</p>':n===7?'<p>工具与资料</p>':'')+btn(t,'go'+n,i,n===view?'on':'')).join('')}<div class="grow"></div><div class="status">${icon('CircleCheck',15)}　${archive?'离线报告 · 临时修改':'v0.2.0 · 本地自动保存'}</div>`;
  $('top').innerHTML=`<div class="row">${btn('','menu','Menu','mobile icon')}<strong>${pages[view][0]}</strong><span class="crumb">　/　${esc(p.name.slice(0,26))}</span></div><div class="tools">${btn('反馈','feedback','MessageSquare','text desktop')}${btn('','dark',document.documentElement.classList.contains('dark')?'Sun':'Moon','icon')}${btn('保存方案','save','Save','small')}${btn('导出报告','export','Download','primary')}</div>`;
 }
 function chart(a,b=[],labels=[],kind='bar'){
@@ -40,7 +40,7 @@ function kpis(){
  return '<div class="panel kpi">'+checks(p,m).slice(0,4).map((x,i)=>`<button data-act="why${i}"><small>${['净现值 NPV','内部收益率 IRR','静态回收期','动态回收期'][i]} ${icon('CircleHelp',14)}</small><strong>${x.v==null?(i===1?'待核查':'未回收'):fmt(x.v)+(x.u==='%'?'%':'')}${x.u==='%'?'':' <span>'+x.u+'</span>'}</strong><span class="${x.pass?'good':'bad'}">${icon(x.pass?'CircleCheck':'TriangleAlert',13)} ${x.pass?'达标':'未达标'}　${x.down?'≤':'≥'} ${x.b} ${x.u}</span></button>`).join('')+'</div>'
 }
 function status(){
- let failed=checks(p,m).filter(x=>x.pass===false);
+ let failed=checks(p,m).filter(x=>x.pass===false);if(o.budget&&m.total>o.budget+1e-5)failed.push({title:'总投资预算'});
  return (confirmed?'':'初步测算 · ')+(failed.length?failed.map(x=>x.title).join('、')+'未达标':'适用指标均达标')
 }
 function home(){
@@ -103,7 +103,7 @@ function plot(){
 function recommendations(){
  if(!opt)return '';
  let {tried,options,picks,problems}=opt;
- return panel('备选方案',`<p>搜索 ${tried} 种组合，${options.length} 种满足约束。${Object.entries(problems).map(([n,v])=>n+'排除 '+v+' 种').join('，')}。同一方案可能违反多项约束。</p>`+(picks.length?compareRows([{n:'原方案',p,m},...picks.map(({name,item})=>({n:name,p:item.q,m:item.m}))])+`<div class="choices noPrint">${picks.map(({name},i)=>btn('采用'+name,'take'+i,'Check',i?'':'primary')).join('')}</div><p>仅在设定网格中排序。综合均衡按净现值、单位投资净现值、回收速度、抗压能力分别赋权 35%、20%、15%、30%，其余候选依次按不同偏好去重。通过约束不代表达到全部评价基准。</p>`:'<div class="band">没有满足约束的方案。请检查资金缺口或调整上限后重试。</div>'),btn('修改约束','go5','Settings2','text noPrint'))
+ return panel('备选方案',`<p>${o.budget?'预算上限 '+fmt(o.budget)+' 万元。':''}${o.maxPay?'静态回收不超过 '+o.maxPay+' 年。':''}搜索 ${tried} 种组合，${options.length} 种满足约束。${Object.entries(problems).map(([n,v])=>n+'排除 '+v+' 种').join('，')}。同一方案可能违反多项约束。</p>`+(picks.length?compareRows([{n:'原方案',p,m},...picks.map(({name,item})=>({n:name,p:item.q,m:item.m}))])+`<div class="choices noPrint">${picks.map(({name},i)=>btn('采用'+name,'take'+i,'Check',i?'':'primary')).join('')}</div><p>仅在设定网格中排序。综合均衡按净现值、单位投资净现值、回收速度、抗压能力分别赋权 35%、20%、15%、30%，其余候选依次按不同偏好去重。通过约束不代表达到全部评价基准。</p>`:'<div class="band">没有满足约束的方案。请检查资金缺口或调整上限后重试。</div>'),btn('修改约束','go5','Settings2','text noPrint'))
 }
 function optView(){
  return title('方案寻优','锁定不允许调整的变量，在可行范围内比较方案。')+panel('目标与约束',fields(6,o)+`<div class="row">${['cap','qty','loan','price','mat'].map(k=>`<label><input type="checkbox" value="${k}" name="lock" ${o.locks.split(',').includes(k)?'checked':''}> 锁定${label[k]}</label>`).join('')}</div><p>投资按比例联动产能、工资、设备与预备费。锁定销量时同时固定投资规模。建设借款比例按 10 个百分点取样，并保留原值。</p>`+btn('重新寻优','opt','Target','primary'))+
@@ -150,7 +150,7 @@ function quiz(){
  panel('复核依据','<p>'+esc(p.source)+'</p><p>投资时点为'+esc(p.timing)+'，项目折现率 '+p.discount+'%，资本金折现率 '+p.eDiscount+'%。</p>',btn('导入工作簿','import','Upload','text'))
 }
 function guide(){
- return title('使用指南','所有演示数据都可以修改。',btn('体验生产线案例','course','Calculator','primary'))+panel('第一次使用',`<div class="article"><h3>从已有资料开始</h3><p>在工作台直接点击一键生成，会评估当前参数。输入新描述时，写明行业、建设投资、单价、销量和时间。识别出行业将采用相应示例，否则采用通用模板。总预算在本地解析中暂按建设投资理解，流动资金和建设利息另计。需要限制总投资时请设置寻优上限。</p><h3>选择生成方式</h3><p>极速模式沿用未填写的假设；标准模式集中复核核心参数；专业模式需要先确认参数与来源。带有假设的结果仅供试算。切换项目可从档案撤销上一次载入。</p><h3>核对计算</h3><p>点击净现值或回收期查看代入明细。四年期简例的单价从 60 改为 50 后，净现值应从 267.95 变为 −49.04 万元。完整示例采用本地历史工作簿，静态与动态回收期基准为 5 年与 5.7 年。不同项目应按各自的评价基准复核。</p><h3>比较与交付</h3><p>保存基准方案，在方案寻优中设置约束，采用新方案后打开方案对比。Excel 为可编辑的数值快照。交互报告可离线再算，JSON 备份包含档案。PDF 请在打印窗口选择另存为 PDF。</p><h3>文件与隐私</h3><p>支持本站 Excel 参数页、历史工作簿、JSON 备份，以及含文本的 Word、PDF、TXT、CSV。扫描件需先转文字。数据在当前浏览器保存，清除缓存前请备份。智能助手需自行提供服务，仅点击发送才联网。</p></div>`)+panel('资料与许可','<p>参考历史测算工作簿及 <a href="https://bclee012.github.io/project-financial-analysis/usage-guide.html" target="_blank" rel="noopener">公开财务评估工具说明</a>。图标 Lucide，文件处理 PDF.js、JSZip、docx。许可证见发布目录 vendor。</p>')
+ return title('使用指南','所有演示数据都可以修改。',btn('体验生产线案例','course','Calculator','primary'))+panel('第一次使用',`<div class="article"><h3>从已有资料开始</h3><p>在工作台直接点击一键生成，会评估当前参数。输入新描述时，写明行业、建设投资、单价、销量和时间。识别出行业将采用相应示例，否则采用通用模板。写明总预算时，系统自动为利息和流动资金预留额度。明确填写的建设投资保留原值。回本期限、借款比例上限、最低内部收益率可自动带入寻优。</p><h3>选择生成方式</h3><p>极速模式沿用未填写的假设；标准模式集中复核核心参数；专业模式需要先确认参数与来源。带有假设的结果仅供试算。切换项目可从档案撤销上一次载入。</p><h3>核对计算</h3><p>点击净现值或回收期查看代入明细。四年期简例的单价从 60 改为 50 后，净现值应从 267.95 变为 −49.04 万元。完整示例采用本地历史工作簿，静态与动态回收期基准为 5 年与 5.7 年。不同项目应按各自的评价基准复核。</p><h3>比较与交付</h3><p>保存基准方案，在方案寻优中设置约束，采用新方案后打开方案对比。Excel 为可编辑的数值快照。交互报告可离线再算，JSON 备份包含档案。PDF 请在打印窗口选择另存为 PDF。</p><h3>文件与隐私</h3><p>支持本站 Excel 参数页、历史工作簿、JSON 备份，以及含文本的 Word、PDF、TXT、CSV。扫描件需先转文字。数据在当前浏览器保存，清除缓存前请备份。智能助手需自行提供服务，仅点击发送才联网。</p></div>`)+panel('资料与许可','<p>参考历史测算工作簿及 <a href="https://bclee012.github.io/project-financial-analysis/usage-guide.html" target="_blank" rel="noopener">公开财务评估工具说明</a>。图标 Lucide，文件处理 PDF.js、JSZip、docx。许可证见发布目录 vendor。</p>')
 }
 
 
@@ -164,14 +164,14 @@ function render(n=view,scroll=true){
 function stash(){previous={p,o,vault:structuredClone(vault),origins,review,confirmed}}
 function apply(q,n=0,ok=false){
  let errs=validate(q);if(Object.keys(errs).length){editor=q;render(1);$('page').innerHTML=edit(errs);document.querySelector('.invalid')?.scrollIntoView({block:'center'});return}
- stash();p=q;opt=risk=editor=null;confirmed=ok;review='';desc='';save();render(n);
+ stash();if(q.importVault){vault=[...q.importVault,...vault].filter((x,i,a)=>a.findIndex(y=>x.n===y.n&&x.date===y.date)===i);q={...q};delete q.importVault}if(q.constraints){o={...defaults,...q.constraints};q={...q};delete q.constraints}else if((n===0||n===1)&&q!==p)o={...defaults};p=q;opt=risk=editor=null;confirmed=ok;review='';desc='';save();render(n);
 }
 function prepare(q){
  if(Object.keys(validate(q)).length){apply(q);return}
  tempP=q;
  if(mode==='极速模式'&&!q.source.startsWith('模型提取')){apply(q,2);return}
  let keys=['cap','price','qty','loan','mat','years','wages','discount'];
- modal('核对后生成方案',`<p>${esc(q.name)}　·　${esc(q.industry)}</p><div class="band">${esc(q.source)}。</div>`+table([['关键假设','数值','单位'],...keys.map(k=>[label[k],+q[k].toFixed(6)+'',unit[k]||q.unit])])+`<p>预算默认作为建设投资，利息及流动资金另计。未提供的信息按模板试算。所有金额均为万元。</p>${mode==='专业模式'?'<label><input type="checkbox" id="verified"> 我已复核全部输入、价格依据和融资假设</label>':''}<div class="choices">${btn('检查全部参数','reviewParams','Settings2')+btn('确认并生成方案','confirm','Sparkles','primary')}</div>`)
+ modal('核对后生成方案',`<p>${esc(q.name)}　·　${esc(q.industry)}</p><div class="band">${esc(q.source)}。</div>`+table([['关键假设','数值','单位'],...keys.map(k=>[label[k],+q[k].toFixed(6)+'',unit[k]||q.unit])])+`<p>${q.constraints?.budget?'总预算 '+fmt(q.constraints.budget)+' 万元，计入利息和流资后预计总投资 '+fmt(calc(q,true).total)+' 万元。':''}未提供的信息按模板试算，金额均为万元。</p>${mode==='专业模式'?'<label><input type="checkbox" id="verified"> 我已复核全部输入、价格依据和融资假设</label>':''}<div class="choices">${btn('检查全部参数','reviewParams','Settings2')+btn('确认并生成方案','confirm','Sparkles','primary')}</div>`)
 }
 function settings(g){
  let a=collect(o),w=seq(a.weights);
@@ -189,13 +189,13 @@ async function action(a){
  if(a.startsWith('tpl'))return apply(preset(Object.keys(templates)[i]),1);
  if(a.startsWith('tab')){tab=i;return render(3,false)}
  if(a.startsWith('take'))return apply(opt.picks[i].item.q,2);
- if(a.startsWith('restore'))return apply(vault[i].p);
+ if(a.startsWith('restore'))return apply({...vault[i].p,constraints:vault[i].o||{}});
  if(a.startsWith('del')){stash();vault.splice(i,1);save();return render(view,false)}
  switch(a){
  case 'menu':$('side').classList.toggle('open');break;
  case 'dark':document.documentElement.classList.toggle('dark');localStorage.setItem('hc-dark',document.documentElement.classList.contains('dark'));frame();break;
  case 'feedback':modal('记录使用反馈','<p>反馈将下载到本机，可由你自行分享给项目维护者。</p><textarea id="feedback" rows="5" placeholder="操作步骤、遇到的问题、期望结果"></textarea>'+btn('下载反馈','feedbackFile','Download'));break;
- case 'feedbackFile':download('ProjEval反馈.txt','ProjEval v0.1.0\n'+$('feedback').value);$('modal').close();break;
+ case 'feedbackFile':download('ProjEval反馈.txt','ProjEval v0.2.0\n'+$('feedback').value);$('modal').close();break;
  case 'new':newDialog();break;
  case 'close':$('modal').close();break;
  case 'course':apply({...course});break;
@@ -213,7 +213,7 @@ async function action(a){
  solution={...p,[k]:v};$('solution').innerHTML=`<div class="band">${label[k]} 约为 ${fmt(v,6)} ${unit[k]}　${o.locks.split(',').includes(k)?'此项已锁定。可先在上方解锁并重新寻优。':btn('应用解','useSolution','','small')}</div>`;break}
  case 'useSolution':apply(solution,2);break;
  case 'save':modal('保存当前方案',`<input id="version" value="${esc(p.name+' · '+(vault.length+1))}" maxlength="80">${btn('保存到档案','keep','Save','primary')}`);break;
- case 'keep':{let n=$('version').value.trim();if(!n)return;stash();vault.unshift({n,p,date:new Date().toLocaleDateString(),include:true});save();$('modal').close();if(view===6||view===7)render(view);tell('方案已保存');break}
+ case 'keep':{let n=$('version').value.trim();if(!n)return;stash();vault.unshift({n,p,o,date:new Date().toLocaleDateString(),include:true});save();$('modal').close();if(view===6||view===7)render(view);tell('方案已保存');break}
  case 'undo':if(previous){let x=previous;stash();({p,o,vault,review,confirmed}=x);opt=risk=editor=null;save();render(0)}else tell('当前没有可撤销的操作');break;
  case 'export':exportDialog();break;
  case 'print':render(2);window.print();break;

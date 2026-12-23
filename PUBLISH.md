@@ -18,6 +18,6 @@ git remote add origin https://github.com/USERNAME/ProjEval.git
 git push -u origin main --follow-tags
 ```
 
-后续将版本号、更新记录和重新打包的 index.html 一起提交，使用带注释的版本标签。运行 git push --follow-tags 可同时推送当前分支和关联标签。旧版本可以从标签下载。发布包由 python release.py v0.1.0 从指定标签生成，输出到上一级的“ProjEval发布”目录。
+后续将版本号、更新记录和重新打包的 index.html 一起提交，使用带注释的版本标签。运行 git push --follow-tags 可同时推送当前分支和关联标签。旧版本可以从标签下载。发布包由 python release.py v0.2.0 从指定标签生成，输出到上一级的“ProjEval发布”目录。
 
 [GitHub Pages 官方说明](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) · [管理发行版](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)

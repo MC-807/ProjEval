@@ -27,7 +27,7 @@ await click('go0');await pg.setViewportSize({width:390,height:844});await snap('
 for(let i=0;i<11;i++){await pg.evaluate(n=>render(n),i);let sw=await pg.evaluate(()=>document.documentElement.scrollWidth);if(sw>391)console.log('overflow',i,sw)}
 await pg.setViewportSize({width:1440,height:960});await pg.evaluate(()=>render(0));
 for(let f of [path.join(out,'check.xlsx'),path.join(out,'check.docx'),path.join(out,'check.json'),...[process.env.TEST_XLSX,process.env.TEST_PDF].filter(Boolean)]){
- await pg.setInputFiles('#upload',f);await pg.waitForSelector('dialog[open],#toast.show',{timeout:8000});console.log(path.extname(f),await pg.evaluate(()=>document.querySelector('dialog[open]')?.innerText.slice(0,110)||document.querySelector('#toast').innerText));if(f.endsWith('check.docx')||f.endsWith('check.xlsx'))assert.equal(await pg.evaluate(()=>tempP.cap),6008);await pg.evaluate(()=>{$('modal').close();$('toast').className=''})
+ await pg.setInputFiles('#upload',f);await pg.waitForSelector('dialog[open],#toast.show',{timeout:8000});console.log(path.extname(f),await pg.evaluate(()=>document.querySelector('dialog[open]')?.innerText.slice(0,65)||document.querySelector('#toast').innerText));if(f.endsWith('check.docx')||f.endsWith('check.xlsx'))assert.ok(await pg.evaluate(()=>Object.keys(course).every(k=>course[k]===tempP[k])));if(f===process.env.TEST_XLSX)assert.match(await pg.locator('dialog').innerText(),/277 项相符，0 项差异/);await pg.evaluate(()=>{$('modal').close();$('toast').className=''})
 }
 await pg.evaluate(()=>{apply({...course},2)}); await pg.pdf({path:path.join(out,'print.pdf'),format:'A4',printBackground:true});assert.deepEqual(errors,[])
 }finally{await b.close()}

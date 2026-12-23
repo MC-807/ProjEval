@@ -35,6 +35,8 @@ async function word(){
  let tr=rows.map((row,i)=>new d.TableRow({tableHeader:!i,children:[row[0],...row.slice(j,j+5)].map((s,k)=>new d.TableCell({children:[para(typeof s==='number'?fmt(s):s??'—',17,!i||!k)]}))}));
  blocks.push(new d.Table({width:{size:100,type:d.WidthType.PERCENTAGE},rows:tr}),para(''))
  }}
+ blocks.push(para('参数附录 · 用于重新测算',28,true));
+ for(let k of Object.keys(course))blocks.push(para(label[k]+(unit[k]?'（'+unit[k]+'）':'')+' ['+k+'] = '+String(p[k]).replace(/[\r\n]/g,' '),18));
  let file=new d.Document({creator:'ProjEval',title:p.name,sections:[{children:blocks}]});
  return d.Packer.toBlob(file)
 }
@@ -72,16 +74,10 @@ async function workbook(file){
  }return cells}
  let a=await sheet(1);
  if(a.D1==='字段代码'){
- let q={};for(let i=2;i<120;i++)if(Object.hasOwn(course,a['D'+i]))q[a['D'+i]]=a['B'+i];return prepare(cleanP(q))
+ let q={};for(let i=2;i<120;i++)if(Object.hasOwn(course,a['D'+i]))q[a['D'+i]]=a['B'+i];return prepare({...cleanP(q),constraints:{}})
  }
  if(names[0]==='基础数据'&&names[15]==='汇总表'){
- let w=await sheet(16),q={...course};
- for(let [k,ref,f] of [['years','C9',1],['build','C8',1],['price','C24',1],['qty','C23',1],['limit','C15',1],['dlimit','C16',1],['rate','C17',100],['tax','C19',100],['vat','C20',100],['discount','C14',100]])if(a[ref])q[k]=Number(a[ref])*f;
- q.eDiscount=q.discount;q.source='历史模板映射 · 仅识别基础数据，其他项沿用基准';
- if(Object.keys(validate(q)).length)return prepare(q);
- let x=calc(q),vals=[['总投资',4,x.total],['净现值',41,x.npv],['资本金净现值',52,x.equity.npv],['静态回收期',42,x.pay],['动态回收期',43,x.dyn]];
- changeSet=q;
- modal('历史 Excel 对账',`<p>按固定模板读取缓存值。未映射项目仍按基准案例，差异需核查原表。</p>`+table([['指标','工作簿','本次复算','差额'],...vals.map(([k,id,v])=>{let b=w['C'+id];return [k,b?Number(b):null,v,b&&v!=null?v-Number(b):null]})])+btn('检查导入参数','importCourse','Upload'));return
+ return reconcileClass(sheet,a,names)
  }
  return prepare(readText(Object.values(a).join(' '),p))
 }
@@ -94,13 +90,20 @@ async function readFile(f){
  if(!data.p&&!data.cap)throw Error('请选择ProjEval项目备份');
  if(data.vault&&Array.isArray(data.vault)){
  let entries=data.vault.slice(0,100).map(x=>({n:String(x.n),p:cleanP(x.p),date:String(x.date)})).filter(x=>!Object.keys(validate(x.p)).length);
- vault=[...entries,...vault].filter((x,i,a)=>a.findIndex(y=>x.n===y.n&&x.date===y.date)===i)
+ q.importVault=entries
  }
  if(data.o){let next={...defaults};for(let k in next){let v=data.o[k];if(typeof v===typeof next[k]&&(typeof v!=='number'||Number.isFinite(v)&&v>=0))next[k]=v}
- if(next.step>=2&&next.high<=300&&next.low>=1&&next.maxDebt<=100&&goals.includes(next.goal)&&lists.count.includes(next.count)&&seq(next.weights).length===4)o=next}
+ if(next.step>=2&&next.high<=300&&next.low>=1&&next.maxDebt<=100&&goals.includes(next.goal)&&lists.count.includes(next.count)&&seq(next.weights).length===4)q.constraints=next}
  return prepare(q)
  }
- if(ext==='docx'){let z=await unzip(f);t=[...parsed(await z.file('word/document.xml').async('string')).getElementsByTagName('w:p')].map(x=>x.textContent).join('\n')}
+ if(ext==='docx'){
+ let z=await unzip(f);t=[...parsed(await z.file('word/document.xml').async('string')).getElementsByTagName('w:p')].map(x=>x.textContent).join('\n');
+ let appendix=t.split('参数附录 · 用于重新测算').at(-1);
+ if(appendix!==t){
+ let data=Object.fromEntries([...appendix.matchAll(/\[([a-zA-Z]+)\] = (.*)$/gm)].map(m=>[m[1],m[2]]));
+ if(Object.keys(course).every(k=>Object.hasOwn(data,k)))return prepare({...cleanP(data),constraints:{}});
+ }
+ }
  else if(ext==='pdf'){
  let pdf=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer()),isEvalSupported:false,useSystemFonts:true}).promise;
  for(let i=1;i<=Math.min(100,pdf.numPages);i++){let page=await pdf.getPage(i);t+=(await page.getTextContent()).items.map(x=>x.str+(x.hasEOL?'\n':'')).join('')+'\n'}await pdf.destroy();

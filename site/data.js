@@ -71,5 +71,24 @@ function readText(text,base){
  if(found.build<=10)found.spend=Array(Math.max(1,Math.floor(found.build))).fill(100/Math.max(1,Math.floor(found.build))).join(',');
  if(found.years)found.term=Math.min(found.years,found.term||p.term);
  let name=text.match(/项目名称[：:\s]+([^\n，。]{2,35})/);found.name=name?name[1]:text.trim().split(/[\n，。]/)[0].slice(0,30)||p.name;
- return {...p,...found,source:'本地提取 · '+Object.keys(found).map(k=>label[k]).join('、')+'。其余为'+p.industry+'模板假设，待核实'+(customers&&!days?'。按每年营业 365 天折算':'')}
+ let result={...p,...found,source:'本地提取 · '+Object.keys(found).map(k=>label[k]).join('、')+'。其余为'+p.industry+'模板假设，待核实'+(customers&&!days?'。按每年营业 365 天折算':'')};
+ let req={},budget=text.match(/(?:总预算|预算|总投资)(?:上限|不超过|控制在|为|约|[ ：:])*([\d.]+)\s*(亿|万|千|元)?/);
+ if(lim)req.maxPay=+lim[1];
+ let loanLimit=text.match(/(?:贷款|借款|负债)(?:比例|占比|率)?(?:不超过|最高|上限)\s*([\d.]+)\s*%/);
+ let yieldLimit=text.match(/(?:内部收益率|IRR)(?:至少|不低于|达到)\s*([\d.]+)\s*%/i);
+ if(loanLimit){req.maxDebt=Math.min(100,+loanLimit[1]);result.loan=Math.min(result.loan,req.maxDebt)}
+ if(yieldLimit)req.minIRR=+yieldLimit[1];
+ if(budget){
+ let limit=Number(budget[1])*({'亿':10000,'万':1,'千':.1,'元':.0001}[budget[2]]||1);
+ if(limit>0&&limit<1e10){
+ req.budget=limit;
+ if(!/建设投资(?:合计)?[ ：:=为约]*\d/.test(text)&&!Object.keys(validate(result)).length){
+ let lo=0,hi=limit;
+ for(let i=0;i<48;i++){let cap=(lo+hi)/2;if(calc({...result,cap},true).total<=limit)lo=cap;else hi=cap}
+ if(lo>.0001){result.cap=Math.floor(lo*1e6)/1e6;result.source+='。已从预算预留利息和流动资金'}
+ else result.source+='。仅流动资金等需求已可能超出预算，请核实规模';
+ }}
+ }
+ result.constraints=req;
+ return result
 }
