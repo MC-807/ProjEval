@@ -48,6 +48,10 @@ function stats(c,r,quick=false){
  let n=c.length-1;
  return {npv,irr,why,pay:pay(c),dyn:pay(disc),nav:r?npv*r/(1-(1+r)**-n):npv/n,disc,c}
 }
+function demandCeiling(p,t){
+ const s=p.study;
+ return s?.demand!=null&&s.demand!==''?Number(s.demand)*(1+Number(s.trend||0)/100)**t:null
+}
 function calc(p,fast=false){
  const B=p.build,N=p.years,L=B+N,old=p.mode==='历史口径',periods=seq(p.spend),loads=seq(p.load),days=seq(p.days).map(x=>x/p.base),plan=seq(p.plan),annual=seq(p.annual),flow=seq(p.flow),taxes=seq(p.taxes);
  const grid=()=>Array(L+1).fill(0),pre=grid(),post=grid(),eq=grid(),epre=grid(),rows=[];
@@ -62,7 +66,7 @@ function calc(p,fast=false){
  const payment=r?original*r/(1-(1+r)**-p.term):original/p.term;
  let minDS=null,minIC=null,minCash=0,profit=0,atFull=null,wDebt=0,cumReserve=0,cumWelfare=0,unlevBook=0,unlevLoss=[];
  for(let j=1;j<=N;j++){
- let i=B+j,t=j-1,load=loads[Math.min(t,loads.length-1)]/100,units=p.qty*load*(1-p.degrade/100)**t,scale=units/p.qty,
+ let i=B+j,t=j-1,load=loads[Math.min(t,loads.length-1)]/100,units=Math.min(p.qty*load*(1-p.degrade/100)**t,demandCeiling(p,t)??Infinity),scale=units/p.qty,
  price=p.price*(1+p.growth/100)**t,rev=p.annual?annual[t]:price*units,
  db=dep(building,p.life,j),de=dep(p.machine,p.eLife,j),dl=dep(p.land,p.landLife,j,0),d=db+de+dl,am=j<=p.amort?(p.open+p.patent)/p.amort:0,ud=d-dep(ci,p.life,j),
  mult=(1+p.infl/100)**t,raw=p.mat*units*mult,fuel=p.fuel*units*mult,wage=p.wages*(old?scale:1)*mult,repair=(old?d:ud)*p.repairs/100,other=(raw+fuel+wage)*p.misc/100+p.fixed*mult,op=p.flow?flow[t]:raw+fuel+wage+repair+other,

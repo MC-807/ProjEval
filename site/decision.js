@@ -2,12 +2,12 @@
 const goals=['综合均衡','收益最大化','投资效率','快速回本','风险最小','自定义'];
 const defaults={goal:goals[0],budget:0,maxDebt:80,maxPay:0,minIRR:0,minDS:0,low:80,high:120,step:10,move:5,cut:0,weights:'40,20,20,20',locks:'price,mat',priceRisk:12,qtyRisk:15,costRisk:10,capRisk:10,count:1000,seed:42};
 function rescale(p,k){
- return {...p,cap:p.cap*k,qty:p.qty*(1+(k-1)*p.scaleCost/100),wages:p.wages*(1+(k-1)*p.scaleStaff/100),machine:p.machine*k,prep:p.prep*k}
+ return {...p,cap:p.cap*k,qty:p.qty*(1+(k-1)*p.scaleCost/100),wages:p.study?.staff?p.wages:p.wages*(1+(k-1)*p.scaleStaff/100),machine:p.machine*k,prep:p.prep*k}
 }
 function change(p,key,v){
  let q={...p,[key]:p[key]*(1+v)};
  if(key==='price'&&p.annual)q.annual=seq(p.annual).map(x=>x*(1+v)).join(',');
- if(key==='qty'){for(let a of ['annual','flow'])if(p[a])q[a]=seq(p[a]).map(x=>x*(1+v)).join(',')}
+ if(key==='qty'){if(p.study?.demand)q.study={...p.study,demand:String(+p.study.demand*(1+v))};for(let a of ['annual','flow'])if(p[a])q[a]=seq(p[a]).map(x=>x*(1+v)).join(',')}
  if(key==='mat'){if(p.flow)q.flow=seq(p.flow).map(x=>x*(1+v)).join(',');else for(let f of ['fuel','fixed','wages'])q[f]=p[f]*(1+v)}
  return q
 }

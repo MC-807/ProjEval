@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ProjEval · 项目财务评估</title><style>*{box-sizing:border-box}html{--paper:#fff;--bg:#f5f6fa;--ink:#17213d;--sub:#65708a;--line:#e3e7ef;--accent:#5946ce;--pale:#efedff;--green:#087d6e;--orange:#b85819;--chart:#614fd5;color-scheme:light}html.dark{color-scheme:dark;--bg:#121522;--paper:#1c2133;--ink:#f2f4ff;--sub:#abb6d2;--line:#303850;--accent:#ac9aff;--pale:#323051;--chart:#9c8bff;--green:#58d9c2;--orange:#ffb676}
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ProjEval · 项目可行性研究</title><style>*{box-sizing:border-box}html{--paper:#fff;--bg:#f5f6fa;--ink:#17213d;--sub:#65708a;--line:#e3e7ef;--accent:#5946ce;--pale:#efedff;--green:#087d6e;--orange:#b85819;--chart:#614fd5;color-scheme:light}html.dark{color-scheme:dark;--bg:#121522;--paper:#1c2133;--ink:#f2f4ff;--sub:#abb6d2;--line:#303850;--accent:#ac9aff;--pale:#323051;--chart:#9c8bff;--green:#58d9c2;--orange:#ffb676}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 'Segoe UI','Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}button,input,select,textarea{font:inherit;color:inherit}button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;padding:9px 15px;border-radius:8px;border:1px solid var(--line);background:var(--paper);white-space:nowrap;font-weight:500;transition:background .15s}button:hover,.btn:hover{background:var(--pale);color:var(--accent)}button:disabled{opacity:.5;cursor:default}svg{vertical-align:middle;flex-shrink:0}button.primary{background:#5944d1;color:white;border-color:transparent;font-weight:600}button.primary:hover{background:#4834bc}.text,.icon{background:none;border:0;padding:6px;color:var(--sub)}.text{color:var(--accent)}.small{padding:5px 10px;font-size:13px}#side{position:fixed;width:218px;top:0;bottom:0;background:var(--paper);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:6;padding:0 15px 15px;overflow:auto}.brand{display:flex;align-items:center;gap:11px;padding:24px 10px 20px;font-size:23px;letter-spacing:2px;font-weight:750}.brand small{display:block;color:var(--sub);font-size:11px;letter-spacing:1px;font-weight:500}.brand div{line-height:1.35}
 #side button{justify-content:start;border:none;background:none;font-size:14px;color:var(--sub);gap:13px;margin:2px 0;padding:11px 15px}#side button.on,#side button:hover{background:var(--pale);color:var(--accent);font-weight:650}#side .new{background:#5944d1;color:white;justify-content:center;margin:2px 4px 11px}#side p{margin:15px 16px 6px;font-size:12px;color:var(--sub)}.grow{flex:1}.status{margin-top:12px;border-top:1px solid var(--line);padding:18px 10px 4px;color:var(--sub);font-size:12px}
 #main{margin-left:218px}header,.row,.spread,.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.spread,header{justify-content:space-between}header{height:68px;border-bottom:1px solid var(--line);background:var(--paper);padding:0 3%;flex-wrap:nowrap}header strong{font-size:16px}.crumb{color:var(--sub);font-size:13px}main{max-width:1510px;margin:auto;padding:28px 3.2% 65px}.mobile{display:none}h1,h2,h3,p{margin:0}h1{font-size:26px;letter-spacing:-.5px;font-weight:680;line-height:1.45;overflow-wrap:anywhere}h2{font-size:17px;font-weight:650}h3{font-size:15px}p{color:var(--sub);line-height:1.8;margin:6px 0}small,.muted{color:var(--sub);font-size:13px}b{font-weight:630}.head{margin-bottom:18px}.tag,.ok,.warn{font-size:12px;border-radius:5px;padding:3px 8px;font-weight:550;white-space:nowrap;background:var(--pale);color:var(--accent)}.ok{background:color-mix(in srgb,var(--green) 9%,var(--paper));color:var(--green)}.warn{background:color-mix(in srgb,var(--orange) 10%,var(--paper));color:var(--orange)}.good{color:var(--green)}.bad{color:var(--orange)}
@@ -10,7 +10,35 @@ input,select,textarea{border:1px solid var(--line);background:var(--paper);borde
 @media(max-width:850px){#side{display:none;width:232px;box-shadow:4px 0 60px #17173344}#side.open{display:flex}#main{margin:0}.mobile{display:inline-flex}.hero{padding:18px}.hero h1{font-size:20px}main{padding-top:18px}.prompt textarea{flex-basis:100%;height:62px}.tools{gap:3px}.desktop{display:none}header{height:58px}.tools button{padding:6px}.tools .primary{font-size:12px}.kpi{grid-template-columns:1fr 1fr;gap:15px 0}.kpi button:nth-child(2){border:0}.two{gap:0}.chart text{font-size:16px}h1{font-size:21px}.row{gap:6px}.prompt{padding:8px;gap:3px}.prompt select,.prompt button{font-size:12px;padding:7px}.fields{gap:10px}.hero .row{gap:8px}.check{font-size:13px}.head{gap:8px}dialog{padding:16px}.scroll{max-height:58vh}}
 @media print{html,html.dark{--paper:white;--ink:#101c39;--bg:white;--line:#bbb;--sub:#333;--accent:#4836a1;color-scheme:light}#side,header,button,.noPrint,dialog,#toast{display:none!important}#main,main{padding:0;margin:0}.panel{border:0;padding:0}.scroll{max-height:none;overflow:visible}.reportOnly{display:block}.article h3{break-after:avoid}table{font-size:9pt}td,th{padding:5px;white-space:normal;position:static!important}tr,.chart,.sheet{break-inside:avoid}.sheet{break-before:page}@page{size:A4;margin:16mm}}
 
-.brand{letter-spacing:-.5px;font-size:21px}.brand small{letter-spacing:0}</style></head>
+.brand{letter-spacing:-.5px;font-size:21px}.brand small{letter-spacing:0}
+#side button{padding-block:9px}
+#feas{grid-template-columns:minmax(0,1.65fr) minmax(325px,1fr);align-items:start}
+#feas>div{min-width:0}
+#feas .fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#feas .studyBody{padding-top:12px}
+#feas label{display:block;color:var(--sub);font-size:13px}
+#feas textarea{display:block;margin-top:6px;resize:vertical;color:var(--ink);font-size:14px}
+#feas summary{color:var(--ink);list-style:none;display:flex;align-items:center;justify-content:space-between}
+#feas summary:after{content:'+';font-size:19px;color:var(--accent)}
+#feas details[open] summary:after{content:'−'}
+#feas .studyFormat{display:grid;grid-template-columns:130px 1fr;align-items:center;gap:16px}
+#feas .studyFormat p,.synthesis p,#preview p{font-size:13px}
+.synthesis{border-top:3px solid var(--accent)}.synthesis h2{font-size:23px;margin:5px 0 8px}
+.synthesis .row{margin:12px 0 7px}
+main:has(#feas){padding-bottom:110px}#preview h3{margin-top:20px}#preview .check small{margin-left:5px}
+#preview strong{text-align:right}
+#studyError{font-size:13px;flex:1;min-width:190px}
+.gantt{font-size:12px;margin:14px 0}
+.gantt>div{display:grid;grid-template-columns:96px 1fr;align-items:center;margin-bottom:9px}
+.gantt .track{background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 25%);border-right:1px solid var(--line)}
+.track>div{background:var(--chart);color:#fff;border-radius:4px;text-align:center;white-space:nowrap;line-height:23px;min-width:32px;font-size:11px}
+.gantt>div:nth-child(even) .track>div{background:#107f77}
+.chapter{padding:7px 0 12px;border-bottom:1px solid var(--line)}.chapter:last-child{border:none}
+.chapter h3{font-size:17px;margin:10px 0}.chapter .scroll{margin-bottom:15px}
+@media(min-width:1100px) and (min-height:900px){#feas>div:nth-child(2){position:sticky;top:15px;max-height:calc(100vh - 135px);overflow-y:auto}}
+@media(max-width:1060px){#feas{grid-template-columns:1fr}}
+@media(max-width:580px){#feas .studyFormat{grid-template-columns:1fr;gap:8px}#feas .fields{grid-template-columns:1fr}.sticky{bottom:2px}.sticky .row{flex-wrap:wrap}.sticky button{font-size:13px;padding-inline:10px}.synthesis h2{font-size:20px}.track>div{font-size:10px}}
+@media print{.synthesis,.gantt,.gantt>div,.check{break-inside:avoid}.track>div{print-color-adjust:exact}.chapter{border:0}.chapter p{orphans:3;widows:3}.band{margin:5px 0}.sheet{break-before:auto}.reportOnly h3{margin-top:24px}}</style></head>
 <body><script id="seedData"></script><aside id="side"></aside><div id="main"><header id="top"></header><main id="page"></main></div>
 <dialog id="modal"></dialog><div id="toast" role="status"></div><input id="upload" type="file" accept=".xlsx,.docx,.pdf,.txt,.csv,.json" hidden>
 <script>
@@ -23218,6 +23246,10 @@ function stats(c,r,quick=false){
  let n=c.length-1;
  return {npv,irr,why,pay:pay(c),dyn:pay(disc),nav:r?npv*r/(1-(1+r)**-n):npv/n,disc,c}
 }
+function demandCeiling(p,t){
+ const s=p.study;
+ return s?.demand!=null&&s.demand!==''?Number(s.demand)*(1+Number(s.trend||0)/100)**t:null
+}
 function calc(p,fast=false){
  const B=p.build,N=p.years,L=B+N,old=p.mode==='历史口径',periods=seq(p.spend),loads=seq(p.load),days=seq(p.days).map(x=>x/p.base),plan=seq(p.plan),annual=seq(p.annual),flow=seq(p.flow),taxes=seq(p.taxes);
  const grid=()=>Array(L+1).fill(0),pre=grid(),post=grid(),eq=grid(),epre=grid(),rows=[];
@@ -23232,7 +23264,7 @@ function calc(p,fast=false){
  const payment=r?original*r/(1-(1+r)**-p.term):original/p.term;
  let minDS=null,minIC=null,minCash=0,profit=0,atFull=null,wDebt=0,cumReserve=0,cumWelfare=0,unlevBook=0,unlevLoss=[];
  for(let j=1;j<=N;j++){
- let i=B+j,t=j-1,load=loads[Math.min(t,loads.length-1)]/100,units=p.qty*load*(1-p.degrade/100)**t,scale=units/p.qty,
+ let i=B+j,t=j-1,load=loads[Math.min(t,loads.length-1)]/100,units=Math.min(p.qty*load*(1-p.degrade/100)**t,demandCeiling(p,t)??Infinity),scale=units/p.qty,
  price=p.price*(1+p.growth/100)**t,rev=p.annual?annual[t]:price*units,
  db=dep(building,p.life,j),de=dep(p.machine,p.eLife,j),dl=dep(p.land,p.landLife,j,0),d=db+de+dl,am=j<=p.amort?(p.open+p.patent)/p.amort:0,ud=d-dep(ci,p.life,j),
  mult=(1+p.infl/100)**t,raw=p.mat*units*mult,fuel=p.fuel*units*mult,wage=p.wages*(old?scale:1)*mult,repair=(old?d:ud)*p.repairs/100,other=(raw+fuel+wage)*p.misc/100+p.fixed*mult,op=p.flow?flow[t]:raw+fuel+wage+repair+other,
@@ -23273,12 +23305,12 @@ if(typeof module!=='undefined')module.exports={course,simple,calc,validate,prese
 const goals=['综合均衡','收益最大化','投资效率','快速回本','风险最小','自定义'];
 const defaults={goal:goals[0],budget:0,maxDebt:80,maxPay:0,minIRR:0,minDS:0,low:80,high:120,step:10,move:5,cut:0,weights:'40,20,20,20',locks:'price,mat',priceRisk:12,qtyRisk:15,costRisk:10,capRisk:10,count:1000,seed:42};
 function rescale(p,k){
- return {...p,cap:p.cap*k,qty:p.qty*(1+(k-1)*p.scaleCost/100),wages:p.wages*(1+(k-1)*p.scaleStaff/100),machine:p.machine*k,prep:p.prep*k}
+ return {...p,cap:p.cap*k,qty:p.qty*(1+(k-1)*p.scaleCost/100),wages:p.study?.staff?p.wages:p.wages*(1+(k-1)*p.scaleStaff/100),machine:p.machine*k,prep:p.prep*k}
 }
 function change(p,key,v){
  let q={...p,[key]:p[key]*(1+v)};
  if(key==='price'&&p.annual)q.annual=seq(p.annual).map(x=>x*(1+v)).join(',');
- if(key==='qty'){for(let a of ['annual','flow'])if(p[a])q[a]=seq(p[a]).map(x=>x*(1+v)).join(',')}
+ if(key==='qty'){if(p.study?.demand)q.study={...p.study,demand:String(+p.study.demand*(1+v))};for(let a of ['annual','flow'])if(p[a])q[a]=seq(p[a]).map(x=>x*(1+v)).join(',')}
  if(key==='mat'){if(p.flow)q.flow=seq(p.flow).map(x=>x*(1+v)).join(',');else for(let f of ['fuel','fixed','wages'])q[f]=p[f]*(1+v)}
  return q
 }
@@ -23418,6 +23450,25 @@ function readText(text,base){
  if(found.years)found.term=Math.min(found.years,found.term||p.term);
  let name=text.match(/项目名称[：:\s]+([^\n，。]{2,35})/);found.name=name?name[1]:text.trim().split(/[\n，。]/)[0].slice(0,30)||p.name;
  let result={...p,...found,source:'本地提取 · '+Object.keys(found).map(k=>label[k]).join('、')+'。其余为'+p.industry+'模板假设，待核实'+(customers&&!days?'。按每年营业 365 天折算':'')};
+ if(text.length<=1500){
+  const s={};
+  let site=text.match(/(?:选址|建设地点|项目地点|地点)[在为 ：:]*([^，,。；;\n]{2,35})/);
+  if(site)result.location=site[1];
+  let quantity=text.match(/(?:首年需求|首年订单|首年预计销量)[量为 ：:约]*(\d+(?:\.\d+)?)\s*(万|千)?/);
+  let growth=text.match(/需求年增长[率为 ：:约]*(-?\d+(?:\.\d+)?)\s*%/);
+  let headcount=text.match(/(?:定员|员工|聘用|招聘|雇用|团队)[共为 ：:约]*(\d+)\s*人/);
+  let salary=text.match(/(?:人均年薪|人均年工资)[酬为 ：:约]*(\d+(?:\.\d+)?)\s*(万|元)/);
+  if(quantity)s.demand=String(+quantity[1]*({万:10000,千:1000}[quantity[2]]||1));
+  if(quantity&&growth&&Math.abs(+growth[1])<=100)s.trend=growth[1];
+  if(headcount&&salary){
+   s.staff=headcount[1];s.salary=String(+salary[1]/(salary[2]==='元'?10000:1));result.wages=s.staff*s.salary
+  }
+  if(/年租金|月租金|每月租金/.test(text)&&found.fixed!=null)s.rent=String(found.fixed);
+  if(Object.keys(s).length){
+   result.study=s;
+   result.source+='。从描述提取'+[s.demand?'需求':'',s.staff?'用工':'',s.rent?'租金':''].filter(Boolean).join('、')+'，详见可研分析。'
+  }
+ }
  let req={},budget=text.match(/(?:总预算|预算|总投资)(?:上限|不超过|控制在|为|约|[ ：:])*([\d.]+)\s*(亿|万|千|元)?/);
  if(lim)req.maxPay=+lim[1];
  let loanLimit=text.match(/(?:贷款|借款|负债)(?:比例|占比|率)?(?:不超过|最高|上限)\s*([\d.]+)\s*%/);
@@ -23509,7 +23560,7 @@ const xml=s=>'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+s;
 function col(i){return (i>=26?col(Math.floor(i/26)-1):'')+String.fromCharCode(65+i%26)}
 async function excel(){
  const z=new JSZip(),ns='http://schemas.openxmlformats.org/',rel=ns+'officeDocument/2006/relationships',ss=ns+'spreadsheetml/2006/main',pkg=ns+'package/2006/',mime='application/vnd.openxmlformats-officedocument.spreadsheetml.';
- let sheetsOut=[['项目参数',[['字段','输入值','单位','字段代码'],...Object.keys(course).map(k=>[label[k],p[k],unit[k],k])]],...tables(m),['单因素敏感性',sensitivity()],['说明',reportText()]];
+ let sheetsOut=[['项目参数',[['字段','输入值','单位','字段代码'],...Object.keys(course).map(k=>[label[k],p[k],unit[k],k]),...studyRows(p)]],...tables(m),['单因素敏感性',sensitivity()],['可研报告',[['章节','研究内容'],...reportText()]],['需求与销量',forecastTable(p,m)],['建设进度',planTable(p)]];
  let workbook='',rels='',types='';
  sheetsOut.forEach(([name,rows],i)=>{
  let id=i+1,path='worksheets/sheet'+id+'.xml';
@@ -23530,9 +23581,9 @@ async function excel(){
 }
 async function word(){
  const d=docx,para=(s,size=22,bold=false)=>new d.Paragraph({spacing:{after:140,before:bold?200:0},children:[new d.TextRun({text:String(s),font:'Microsoft YaHei',size,bold,color:bold?'443897':'192240'})]});
- let blocks=[para(p.name,38,true),para('项目财务评价报告　·　'+status(),24,true)];
+ let blocks=[para(p.name,38,true),para('可行性研究报告　·　'+reportMode(p)+'　·　'+assessment(p,m,o).headline,24,true)];
  for(let [h,v] of reportText()){blocks.push(para(h,28,true));for(let line of v.split('\n'))blocks.push(para(line))}
- for(let [h,rows] of [...tables(m),['单因素敏感性',sensitivity()]]){
+ for(let [h,rows] of [['需求与销量',forecastTable(p,m)],['建设进度',planTable(p)],...tables(m),['单因素敏感性',sensitivity()]]){
  blocks.push(para(h,28,true));
  for(let j=1;j<rows[0].length;j+=5){
  let tr=rows.map((row,i)=>new d.TableRow({tableHeader:!i,children:[row[0],...row.slice(j,j+5)].map((s,k)=>new d.TableCell({children:[para(typeof s==='number'?fmt(s):s??'—',17,!i||!k)]}))}));
@@ -23540,6 +23591,7 @@ async function word(){
  }}
  blocks.push(para('参数附录 · 用于重新测算',28,true));
  for(let k of Object.keys(course))blocks.push(para(label[k]+(unit[k]?'（'+unit[k]+'）':'')+' ['+k+'] = '+String(p[k]).replace(/[\r\n]/g,' '),18));
+ for(let [title,value,,id] of studyRows(p))blocks.push(para(title+' ['+id+'] = '+value.replace(/[\r\n]/g,' '),18));
  let file=new d.Document({creator:'ProjEval',title:p.name,sections:[{children:blocks}]});
  return d.Packer.toBlob(file)
 }
@@ -23564,7 +23616,7 @@ function cleanP(q){
  let a={};for(let [k,v] of Object.entries(course)){
  let x=q[k]??v;if(typeof v==='number')x=Number(x);else x=String(x).slice(0,5000);
  if(lists[k]&&!lists[k].includes(x))throw Error('请检查 '+label[k]);a[k]=x
- }return a
+ }if(q.study)a.study=normalizeStudy(q.study);return a
 }
 async function workbook(file){
  let z=await unzip(file),xmlFile=async n=>parsed(await z.file('xl/'+n).async('string'));
@@ -23577,7 +23629,7 @@ async function workbook(file){
  }return cells}
  let a=await sheet(1);
  if(a.D1==='字段代码'){
- let q={};for(let i=2;i<120;i++)if(Object.hasOwn(course,a['D'+i]))q[a['D'+i]]=a['B'+i];return prepare({...cleanP(q),constraints:{}})
+ let q={study:{}};for(let i=2;i<230;i++){let k=a['D'+i];if(Object.hasOwn(course,k))q[k]=a['B'+i];if(k?.startsWith('study_'))q.study[k.slice(6)]=a['B'+i]}return prepare({...cleanP(q),constraints:{}})
  }
  if(names[0]==='基础数据'&&names[15]==='汇总表'){
  return reconcileClass(sheet,a,names)
@@ -23603,7 +23655,8 @@ async function readFile(f){
  let z=await unzip(f);t=[...parsed(await z.file('word/document.xml').async('string')).getElementsByTagName('w:p')].map(x=>x.textContent).join('\n');
  let appendix=t.split('参数附录 · 用于重新测算').at(-1);
  if(appendix!==t){
- let data=Object.fromEntries([...appendix.matchAll(/\[([a-zA-Z]+)\] = (.*)$/gm)].map(m=>[m[1],m[2]]));
+ let data=Object.fromEntries([...appendix.matchAll(/\[([a-zA-Z_]+)\] = (.*)$/gm)].map(m=>[m[1],m[2]]));
+ data.study=Object.fromEntries(Object.entries(data).filter(([k])=>k.startsWith('study_')).map(([k,v])=>[k.slice(6),v]));
  if(Object.keys(course).every(k=>Object.hasOwn(data,k)))return prepare({...cleanP(data),constraints:{}});
  }
  }
@@ -23637,6 +23690,259 @@ async function ask(kind){
 }
 </script><script>
 'use strict';
+function demoProject(){
+ return {...preset('工业制造'),name:'精密部件扩产项目',location:'示例园区 A 区',unit:'件',price:.088,machine:420,eLife:8,life:12,wages:132,fixed:32,source:'虚拟案例 · 所有数值用于试算，未引用实际订单或报价',
+ study:{format:'专业版',target:'比较既有厂房扩产与租用新场地的成本，核对产能爬坡期间的资金需求。',demand:'7200',trend:'6',market:'以三家下游客户的意向采购量估算首年需求，尚未取得保底订单。',site:'现址沿用园区仓库，备选场地租金较低但运距更长。',alt:'园区 B 区',rent:'21',haul:'7',other:'4',altRent:'16',altHaul:'10',tech:'拟采用两台并行加工设备，重点复核换线损耗及质检节拍。',staff:'12',salary:'11',people:'拟设生产、技术与质检、项目管理三类岗位，按工序负荷安排轮班。',utilities:'暂按现有园区供电、供水条件估算，增容费用待核。',eco:'切削液回收和设备噪声治理需纳入设备报价。',safety:'试运行前检查机床防护、疏散通道及员工操作培训记录。',mitigation:'签约前先复核最低订单量，再按设备交付节点分批付款。'}}
+}
+function alignStudy(q){
+ const s={...q.study};
+ if(s.staff&&Math.abs(s.staff*s.salary-q.wages)>.0001){delete s.staff;delete s.salary;s.peopleState='待核实'}
+ if(s.rent&&Math.abs(+s.rent+(+s.haul||0)+(+s.other||0)-q.fixed)>.0001){
+  for(const k of ['rent','haul','other','altRent','altHaul'])delete s[k];s.siteState='待核实'
+ }
+ return s
+}
+// 研究资料归属单个项目。金额为万元，数值留空表示未提供。
+const domains=[
+ ['market','市场与竞争','意向订单、客户访谈、竞品价格与调查日期','用订单或客流记录核实首年需求，区分行业规模与本项目可获得的销量。'],
+ ['policy','建设必要性与政策','建设理由、行业准入条件、适用地域与文件日期','核对项目所在地和经营范围，说明采用的政策版本及适用条件。'],
+ ['site','选址与要素保障','场地可用性、备选地点、交通与水电容量','取得场地报价和供应条件，比较租金、物流与接入成本。'],
+ ['tech','技术、设备与供应','方案比选、设备能力、供应商、采购及交货条件','以设备报价、产能和交付周期验证规模，核实原材料与能源来源。'],
+ ['people','组织与运营','人员分工、排班、关键岗位和运营计划','按岗位核实用工人数、综合薪酬与投产前培训计划。'],
+ ['environment','环境、安全与消防','能耗、排放、消防、劳动安全和应急措施','辨识环境与安全风险并列明防控措施、费用及责任人。'],
+ ['impact','经济与社会影响','对客户、就业、社区与公共资源的影响','说明受益与受损群体，补充外部成本和效益的估值依据。']
+];
+const guideBySector={
+ 工业制造:'核对意向订单、良品率和瓶颈工序的有效工时，避免按设备铭牌能力直接推算订单。',
+ 餐饮门店:'按工作日与周末分别统计到店量、下单率和营业天数，校验高峰出餐能力。',
+ 商业零售:'以进店人数、成交率、客单价和库存周转核对销售额。',
+ 互联网软件:'核对新增用户、付费转化、续费和流失，避免将累计注册量计为当期付费用户。',
+ 新能源:'以装机量、有效利用小时、损耗及消纳条件核对上网电量。',
+ 房地产:'核对可售面积、实际去化率和回款时点，不能把预售额直接当作现金流入。',
+ 基础设施:'区分通行需求与可计费流量，结合分时段数据校验处理能力。',
+ 通用项目:'用独立样本或交易凭证验证需求，核对单位、价格与预测期间。'
+};
+const grades=['待核实','有依据','存在障碍','不适用'];
+const studyNumeric={
+ demand:['首年可获得需求',0,1e10],trend:['需求年增长率（%）',-100,100],
+ staff:['定员（人）',0,1e7],salary:['人均年薪酬（万元）',0,1e6],
+ rent:['本址年租金（万元）',0,1e9],haul:['年运输费（万元）',0,1e9],other:['其他固定支出（万元）',0,1e9],
+ altRent:['备选年租金（万元）',0,1e9],altHaul:['备选年运输费（万元）',0,1e9],
+ benefit:['年外部效益（万元）',0,1e9],external:['年外部成本（万元）',0,1e9],socialRate:['社会折现率（%）',0,100]
+};
+const studyNames={format:'报告结构',target:'建设目标',alt:'备选地点',mitigation:'风险应对安排',utilities:'原料与公用工程',safety:'安全卫生与消防措施',eco:'环境治理方案',...Object.fromEntries(Object.entries(studyNumeric).map(([k,a])=>[k,a[0]]))};
+for(const [k,n] of domains){
+ studyNames[k]=n;studyNames[k+'Ref']=n+'依据';studyNames[k+'State']=n+'状态'
+}
+function normalizeStudy(x={}){
+ let s={};
+ for(let key of Object.keys(studyNames)){
+  let v=String(x?.[key]??'').trim().slice(0,1500);
+  if(!v)continue;
+  if(key.endsWith('State')&&!grades.includes(v))continue;
+  if(key==='format'&&!['专业版','工程版'].includes(v))continue;
+  if(studyNumeric[key]){
+   let [,lo,hi]=studyNumeric[key];
+   if(!Number.isFinite(+v)||+v<lo||+v>hi||key==='staff'&&!Number.isInteger(+v))throw Error(studyNames[key]+'超出有效范围');
+   v=String(+v)
+  }
+  s[key]=v
+ }
+ return s
+}
+function reportMode(q){return q.study?.format||'专业版'}
+function engineeringReport(q){return reportMode(q)==='工程版'}
+function studyRows(q){let s=normalizeStudy(q.study);return Object.entries({...s,format:reportMode(q)}).map(([k,v])=>[studyNames[k],v,'','study_'+k])}
+function evidence(q){
+ const s=q.study||{};
+ return domains.filter(([k])=>k!=='impact'||!engineeringReport(q)).map(([k,n,,hint])=>{
+  let state=s[k+'State']||grades[0],ref=s[k+'Ref']||'',body=s[k]||'';
+  if(state==='有依据'&&(!ref||!body)||state==='不适用'&&!body)state=grades[0];
+  return {key:k,n,state,ref,body,hint}
+ })
+}
+function assessment(q,x,limits={}){
+ let ev=evidence(q),gaps=ev.filter(e=>e.state===grades[0]),issues=ev.filter(e=>e.state===grades[2]).map(e=>e.n);
+ let finance=checks(q,x).filter(c=>c.pass===false).map(c=>c.title);
+ if(limits.budget&&x.total>limits.budget+1e-5)finance.push('总投资预算');
+ if(limits.maxDebt!=null&&q.loan>limits.maxDebt)finance.push('建设借款上限');
+ if(limits.maxPay&&(x.pay==null||x.pay>limits.maxPay))finance.push('目标回收期限');
+ if(limits.minIRR&&(x.irr==null||x.irr<limits.minIRR))finance.push('目标收益率');
+ if(limits.minDS&&x.minDS!=null&&x.minDS<limits.minDS)finance.push('目标偿债备付率');
+ let auditErrors=audit(q,x).filter(([,v])=>!Number.isFinite(v)||v>=.005).map(([k])=>k);
+ issues.push(...auditErrors);
+ const s=q.study||{};
+ if(s.demand&&q.annual)issues.push('收入覆盖值与需求预测需单独对账');
+ if(s.staff&&s.salary&&Math.abs(s.staff*s.salary-q.wages)>.0001)issues.push('定员与工资总额不一致');
+ if(s.rent&&Math.abs((+s.rent+(+s.haul||0)+(+s.other||0))-q.fixed)>.0001)issues.push('场址费用与固定支出不一致');
+ if(q.flow&&(s.rent||s.staff))issues.push('年度经营成本覆盖了场址或人员测算');
+ let headline=issues.length?'先解决关键障碍':finance.length?'调整后再评估':gaps.length?'补充依据后再判断':'可进入下一轮论证';
+ let summary=[issues.length?'需解决的事项包括'+issues.join('、')+'。':'',finance.length?'未通过的财务条件为'+finance.join('、')+'。':'当前财务测算满足适用基准和已设约束。',gaps.length?'尚待核实'+gaps.length+' 项资料。'+gaps[0].hint:'各项依据按填报记录汇总，外部资料仍需独立复核。'].join('');
+ return {ev,gaps,issues,finance,headline,summary}
+}
+function projected(q,x){
+ return x.rows.filter(r=>r.i>q.build).map((r,t)=>{
+  let available=q.qty*r.load/100*(1-q.degrade/100)**t;
+  return [r.i,available,demandCeiling(q,t)??null,r.units,r.rev]
+ })
+}
+function timeline(q){
+ if(!q.build)return [];
+ let n=q.build*12;
+ return [['调研与设计',0,.18],['场地与基础工程',.15,.55],['采购与安装',.36,.82],['招聘与培训',.68,.91],['试运行与验收',.84,1]].map(([stage,a,b])=>[stage,Math.floor(n*a)+1,Math.ceil(n*b)])
+}
+function planTable(q){
+ return [['示意阶段','开始月','结束月'],...timeline(q).map(([t,a,b])=>[t,String(a),String(b)])]
+}
+function forecastTable(q,x){
+ return [['时点','可供量','需求上限','测算销量','收入（万元）'],...projected(q,x).map(([y,...v])=>['第'+y+'年',...v])]
+}
+function gantt(q){
+ let n=q.build*12;
+ if(!n)return '<p>第 0 年一次投入，未设置独立建设期。</p>';
+ return `<div class="gantt"><div><span>建设月</span><div class="spread"><small>第 1 月</small><small>第 ${n} 月</small></div></div>${timeline(q).map(([name,a,b])=>`<div><span>${name}</span><div class="track"><div style="margin-left:${100*(a-1)/n}%;width:${100*(b-a+1)/n}%">${a}–${b}</div></div></div>`).join('')}</div><small>按建设期比例排布的示意进度，采购与施工允许并行。金额按年度投入占比分摊。</small>`
+}
+function compareSite(q){
+ let s=q.study||{};
+ if(!s.rent||!s.altRent)return null;
+ let base=+s.rent+(+s.haul||0),alt=+s.altRent+Number(s.altHaul??s.haul??0);
+ let annual=alt-base,delta=q.flow?null:calc({...q,fixed:q.fixed+annual},true).npv-calc(q,true).npv;
+ return {base,alt,annual,delta}
+}
+function impactText(q){
+ let s=q.study||{};
+ if(!s.benefit||!s.external||!s.socialRate)return '外部成本、外部效益与社会折现率需同时提供，当前未计算外部影响现值。';
+ let annual=s.benefit-s.external,rate=+s.socialRate/100;
+ let present=Array.from({length:q.years},(_,t)=>annual/(1+rate)**(q.build+t+1));
+ return '假设各运营年外部效益 '+fmt(+s.benefit)+' 万元、外部成本 '+fmt(+s.external)+' 万元，以 '+s.socialRate+'% 折现至第 0 年，外部净效益现值为 '+fmt(sum(present))+' 万元。该值仅计填报的外部影响，单独列示，不并入项目净现值。'
+}
+function studyChapters(q,x,finance,limits){
+ const s=q.study||{},r=assessment(q,x,limits),cur=x.rows.find(v=>v.i===q.build+1),last=x.rows.at(-1),alt=compareSite(q);
+ const evidenceFor=k=>{
+ let e=r.ev.find(item=>item.key===k);
+ if(!e)return '';
+ return '【'+e.state+'】'+(e.body||e.hint)+(e.ref?'\n填报依据：'+e.ref:'')
+ };
+ let pieces=finance.map(pair=>pair[1]),info=pieces[0];
+ const goal=(s.target||'按当前投资规模，评估'+q.industry+'项目的需求、资金保障和收益条件。')+'\n'+evidenceFor('policy');
+ let demand=(s.demand?'首年可获得需求 '+fmt(+s.demand)+' '+q.unit+'，年变化 '+(s.trend||0)+'%。销量取可供量和需求上限的较小值。':'暂按计划负荷下的供给量全部售出，缺少独立需求上限。')+
+ '首个运营年预计销售 '+fmt(cur.units)+' '+q.unit+'，收入 '+fmt(cur.rev)+' 万元。末年预计销售 '+fmt(last.units)+' '+q.unit+'，收入 '+fmt(last.rev)+' 万元。'+(q.annual?'年度收入按单列覆盖值计。':'')+'\n'+guideBySector[q.industry]+'\n'+evidenceFor('market');
+ const supply=s.utilities||'尚需确认原料供货、能源容量、运输保障和备用渠道。';
+ let site=(q.location||'项目地点待选')+'。'+(s.rent?'年租金及运输费合计 '+fmt(+s.rent+(+s.haul||0))+' 万元。':'')+(alt?'备选地点'+(s.alt||' B')+'的年租金与运输费为 '+fmt(alt.alt)+' 万元，相对本址每年变化 '+fmt(alt.annual)+' 万元。'+(alt.delta!=null?'其他条件不变时，项目净现值变化 '+fmt(alt.delta)+' 万元。':'年度成本已覆盖，未推算差额。'):'')+'\n'+evidenceFor('site');
+ const tech='建设投资内设备及安装 '+fmt(q.machine)+' 万元，设备按'+q.method+'计提折旧，折旧期 '+q.eLife+' 年，残值率 '+q.res+'%。\n'+evidenceFor('tech');
+ const staff=(s.staff?'定员 '+s.staff+' 人，人均年薪酬 '+s.salary+' 万元。':'')+'基准年工资福利 '+fmt(q.wages)+' 万元。'+(q.mode==='历史口径'?'历史口径按生产负荷调整工资。':'')+'\n'+evidenceFor('people');
+ const schedule=q.build?'建设期 '+q.build+' 年，各年投资占比依次为 '+q.spend+'%。以下为示意进度。\n'+timeline(q).map(([t,a,b])=>t+'安排在第 '+a+' 至 '+b+' 月').join('，')+'。':'按第 0 年直接投入，运营期从第 1 年开始。';
+ const env=(s.eco||'尚未列明排放控制、能源消耗和环境治理预算。')+'\n'+evidenceFor('environment'),safety=s.safety||'需依据现场条件核实危险源、消防通道及职业健康措施。';
+ const funding='期末累计投入资本金 '+fmt(x.capital)+' 万元，建设借款本金 '+fmt(q.cap*q.loan/100)+' 万元，贷款利率 '+q.rate+'%，运营期内按'+q.repay+'偿还。流动资金借款占比 '+q.wcLoan+'%。';
+ const riskText=pieces[4]+'\n'+(s.mitigation||'建议在签约前复核销量与价格下行情景，优先检查偿债高峰年的资金余量。');
+ const conclusion=r.headline+'。'+r.summary+'\n'+pieces[5]+'\n'+pieces[6];
+ const chapters=engineeringReport(q)?[
+ ['1　项目兴建理由与目标',info+'\n'+goal],['2　市场预测',demand],['3　资源条件评价',supply],['4　建设规模与产品方案',pieces[1]],['5　厂址选择',site],
+ ['6　技术、设备与工程方案',tech],['7　原材料与燃料供应','首个运营年材料费 '+fmt(cur.raw)+' 万元，动力费 '+fmt(cur.fuel)+' 万元。'+supply],
+ ['8　总图运输与公用辅助工程','预计最高年供货量 '+fmt(Math.max(...projected(q,x).map(a=>a[3])))+' '+q.unit+'。'+(s.haul?'基准年运输费 '+fmt(+s.haul)+' 万元。':'运输费需与场地报价分项核实。')+'根据峰值需求复核场地动线及水电负荷。'],
+ ['9　环境影响评价',env],['10　劳动安全卫生与消防',safety],['11　组织机构与人力资源配置',staff],['12　项目实施进度',schedule],
+ ['13　投资估算',pieces[2]],['14　融资方案',funding],['15　财务评价',pieces[3]],['18　风险分析',riskText],['19　研究结论与建议',conclusion]
+ ]:[
+ ['一、概述',info],['二、建设背景、需求与产出',goal+'\n'+demand+'\n'+pieces[1]],['三、选址与要素保障',site+'\n'+supply],
+ ['四、项目建设方案',tech+'\n'+schedule],['五、项目运营方案',staff+'\n'+safety],['六、投融资与财务方案',pieces[2]+'\n'+funding+'\n'+pieces[3]],
+ ['七、项目影响效果分析',env+'\n'+evidenceFor('impact')+'\n'+impactText(q)+(s.staff?'拟配置 '+s.staff+' 个岗位，净新增岗位数须另行核实。':'')],
+ ['八、风险管控方案',riskText],['九、研究结论及建议',conclusion],['十、附表、附图和附件','详见财务评价汇总、逐年附表、需求测算及建设进度。项目依据按章节列示，原始凭证需另行附送。']
+ ];
+ return [...chapters,...finance.slice(7)]
+}
+
+
+// 录入与预览。变动以当前项目为起点，应用一次后不会重复计入投资或成本。
+const studyControls={
+ machine:'设备及安装（万元）',eLife:'设备折旧期（年）',build:'建设期（年）',location:'项目地点'
+};
+function readStudyForm(){
+ let data={},direct={};
+ document.querySelectorAll('#feas [data-study]').forEach(el=>{
+  let k=el.dataset.study,v=el.value.trim();
+  if(Object.hasOwn(studyControls,k)){
+   if(k!=='location'&&!v)throw Error('请填写'+studyControls[k]);
+   direct[k]=k==='location'?v:Number(v)
+  }else if(v)data[k]=v
+ });
+ const s=normalizeStudy(data);
+ if(Boolean(s.staff)!==Boolean(s.salary))throw Error('人数和人均年薪酬需要一起填写。');
+ if(!s.rent&&(s.haul||s.other||s.altRent||s.altHaul))throw Error('请填写本址租金，自有场地可填 0。');
+ if(s.altHaul&&!s.altRent)throw Error('请填写备选地点租金。');
+ if(s.trend&&!s.demand)throw Error('请先填写首年需求。');
+ const q={...p,...direct,study:s,cap:p.cap+(direct.machine-p.machine)};
+ if(q.build!==p.build&&Number.isInteger(q.build)&&q.build>=0&&q.build<=10){
+ let n=Math.max(1,q.build);q.spend=Array(n).fill(100/n).join(',')
+ }
+ if(s.staff)q.wages=s.staff*s.salary;
+ if(s.rent)q.fixed=+s.rent+(+s.haul||0)+(+s.other||0);
+ let errors=Object.entries(validate(q));if(errors.length)throw Error(errors.map(([k,t])=>label[k]+' · '+t).join('，'));
+ return q
+}
+function studyForm(s,k,t=studyNames[k]){
+ let num=studyNumeric[k],direct=Object.hasOwn(studyControls,k),v=direct?p[k]:s[k]??'';
+ let field=k==='format'||k.endsWith('State')?`<select data-study="${k}">${opts(k==='format'?['专业版','工程版']:grades,v)}</select>`:
+ num||direct&&k!=='location'?`<input data-study="${k}" type="number" step="any" placeholder="未填写" value="${esc(v)}">`:
+ `<input data-study="${k}" maxlength="1500" value="${esc(v)}" placeholder="${k.endsWith('Ref')?'来源、日期或链接':'未填写'}">`;
+ return `<label>${esc(t)}${field}</label>`
+}
+function studyPanel(q,x){
+ let j=assessment(q,x,o),a=compareSite(q);
+ return `<h2>${j.headline}</h2><p>${esc(j.summary)}</p>`+
+ [['总投资',x.total,m.total],['建设期利息',x.ci,m.ci],['年工资福利',q.wages,p.wages],['税后净现值',x.npv,m.npv]].map(([name,value,base])=>`<div class="check"><span>${name}</span><strong>${fmt(value)} <small style="display:inline">${value>base?'+':''}${fmt(value-base)}</small></strong></div>`).join('')+
+ '<small>单位为万元，浅色数值为相对当前方案的变化。</small>'+
+ (a?`<div class="band">备选地点每年成本变化 ${fmt(a.annual)} 万元。${a.delta==null?'经营成本已覆盖。':'净现值变化 '+fmt(a.delta)+' 万元。'}</div>`:'')+
+ `<h3>投产后销量</h3>${table([['时点','可供量','销量'],...projected(q,x).slice(0,4).map(a=>['第'+a[0]+'年',a[1],a[3]])])}<p>${q.years>4?'显示前四年。':''}${q.annual?'收入由年度覆盖值决定。':''}</p><h3>实施进度</h3>${gantt(q)}`
+}
+let studyDirty=false;
+function studyPreview(){
+ try{let q=readStudyForm();$('preview').innerHTML=studyPanel(q,calc(q));$('studyError').textContent=''}
+ catch(e){$('studyError').textContent=e.message;$('preview').innerHTML='<p class="bad">'+esc(e.message)+'</p>'}
+}
+function studyView(){
+ studyDirty=false;
+ let s={...p.study,format:reportMode(p)},field=(k,t)=>studyForm(s,k,t||studyControls[k]||studyNames[k]);
+ const fields=(...keys)=>'<div class="fields">'+keys.map(k=>field(k)).join('')+'</div>';
+ let bodies=[
+ field('target')+`<div class="fields">${field('demand','首年需求（'+p.unit+'）')}${field('trend')}</div><p>${esc(guideBySector[p.industry])} 留空沿用计划销量，填入需求上限后按可供量与需求的较小值计算。</p>`,
+ '<p>记录项目适用的规划、地域和有效期。存在准入障碍时，评估结论会明确提示。</p>',
+ field('location')+fields('rent','haul','other')+'<p>填写本址租金后，三项之和替换年度固定支出。自有场地租金填 0。清空拆分项后保留已应用的固定支出。</p>'+field('alt')+fields('altRent','altHaul')+'<p>备选运输费留空时沿用本址运费。仅估算场址差额，其他条件保持不变。</p>',
+ fields('machine','eLife','build')+field('utilities')+'<p>设备差额同步计入建设投资。修改建设期会将年度投资占比重置为均分，可在项目参数中细调。</p>',
+ fields('staff','salary')+'<p>人数乘以人均年薪酬替代工资福利总额。两项留空保留现有总额。</p>',
+ fields('eco','safety')+field('mitigation'),
+ fields('benefit','external','socialRate')+'<p>只在专业版列示，单独计算外部净效益现值，不能替代完整经济费用效益分析。</p>'
+ ];
+ return title('可行性研究','填入已有资料即可预览变化，空缺项将随报告列出。',btn('查看当前报告','go2','FileText'))+
+ `<div id="feas" class="two"><div><section class="panel studyFormat">${field('format')}<p>专业版整合为 10 章，工程版按 17 个专题展开。两种结构共享输入与现金流。</p></section>${domains.map(([k,n,placeholder],i)=>`<details ${i===0?'open':''}><summary>${n}</summary><div class="studyBody">${bodies[i]}<label>分析记录<textarea data-study="${k}" maxlength="1500" placeholder="${esc(placeholder)}" rows="3">${esc(s[k])}</textarea></label><div class="fields">${field(k+'State','核验情况')}${field(k+'Ref','资料依据')}</div></div></details>`).join('')}</div>
+ <div><div class="panel" id="preview">${studyPanel(p,m)}</div></div></div><div class="panel sticky spread"><span id="studyError" role="status">编辑后点击应用，确认数据将用于报告。</span><div class="row">${btn('还原编辑','resetStudy','Undo2')+btn('应用并生成报告','applyStudy','Check','primary')}</div></div>`
+}
+function researchActions(a){
+ if(a==='resetStudy'){render(11);return true}
+ if(a==='applyStudy'){
+  const q=readStudyForm();studyDirty=mode==='专业模式';
+  if(mode==='专业模式')prepare(q);else apply(q,2);return true
+ }
+ if(a==='formatPro'||a==='formatEng'){
+  stash();p={...p,study:{...p.study,format:a==='formatPro'?'专业版':'工程版'}};opt=null;save();render(2);return true
+ }
+ return false
+}
+function studySummary(q,x){
+ let result=assessment(q,x,o),pro=!engineeringReport(q);
+ return `<section class="panel synthesis"><div class="spread"><div><small>${reportMode(q)} · ${pro?'10 章':'17 项'}　/　综合判断</small><h2>${result.headline}</h2></div><div class="choices noPrint">${btn('专业版','formatPro','','small '+(pro?'active':''))}${btn('工程版','formatEng','','small '+(!pro?'active':''))}</div></div><p>${esc(result.summary)}</p><div class="row">${result.ev.map(e=>badge(e.state==='有依据'?true:e.state==='存在障碍'?false:null,e.n+' · '+e.state)).join('')}</div><div class="spread"><small>核验状态来自项目填报，有依据的条目须同时提供记录和来源。</small>${btn('完善研究资料','go11','Pencil','text noPrint')}</div></section>`
+}
+function studyArticle(){
+ const rows=reportText();
+ return '<div class="article">'+rows.map(([h,b],i)=>{
+ const chartTime=engineeringReport(p)?i===11:i===3,market=i===1;
+ return `<section class="chapter"><h3>${esc(h)}</h3><p>${esc(b)}</p>${market?table(forecastTable(p,m)):''}${chartTime?gantt(p):''}</section>`
+ }).join('')+'</div>'
+}
+document.addEventListener('input',e=>{
+ if(view===11&&e.target.hasAttribute('data-study')){studyDirty=true;studyPreview()}
+});
+</script><script>
+'use strict';
 const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(x,n=2)=>Number.isFinite(x)?(Math.abs(x)<1e-8?0:x).toLocaleString('zh-CN',{minimumFractionDigits:n,maximumFractionDigits:n}):'—';
 const icon=(n,s=17)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${(icons[n]||[]).map(([tag,a])=>'<'+tag+' '+Object.entries(a).map(([k,v])=>k+'="'+v+'"').join(' ')+'/>').join('')}</svg>`;
@@ -23646,8 +23952,8 @@ const badge=(v,t)=>`<span class="${v==null?'tag':v?'ok':'warn'}">${esc(t??(v==nu
 function table(rows){return '<div class="scroll"><table>'+rows.map((row,i)=>'<tr>'+row.map(v=>{let tag=i?'td':'th';return '<'+tag+'>'+esc(typeof v==='number'?fmt(v):v??'—')+'</'+tag+'>'}).join('')+'</tr>').join('')+'</table></div>'}
 const panel=(t,h,action='')=>`<section class="panel"><div class="spread"><h2>${esc(t)}</h2>${action}</div>${h}</section>`;
 const title=(t,s='',a='')=>`<div class="spread head"><div><h1>${esc(t)}</h1>${s?'<p>'+esc(s)+'</p>':''}</div><div class="row">${a}</div></div>`;
-const pages=[['工作台','House'],['项目参数','Settings2'],['评估报告','FileText'],['财务附表','FileSpreadsheet'],['风险分析','ChartSpline'],['方案寻优','Target'],['方案对比','Scale'],['项目档案','FolderOpen'],['测算复核','ClipboardCheck'],['使用指南','BookOpen'],['智能助手','Sparkles']];
-let p={...course},o={...defaults},vault=[],mode='标准模式',view=0,m,previous=null,timer,opt,risk,slide=0,tab=0,desc='',editor=null,review='',confirmed=false,tempP,origins={},busy=false;
+const pages=[['工作台','House'],['项目参数','Settings2'],['评估报告','FileText'],['财务附表','FileSpreadsheet'],['风险分析','ChartSpline'],['方案寻优','Target'],['方案对比','Scale'],['项目档案','FolderOpen'],['测算复核','ClipboardCheck'],['使用指南','BookOpen'],['智能助手','Sparkles'],['可研分析','Layers']];
+let p=demoProject(),o={...defaults},vault=[],mode='标准模式',view=0,m,previous=null,timer,opt,risk,slide=0,tab=0,desc='',editor=null,review='',confirmed=false,tempP,origins={},busy=false;
 const archive=!!window.snapshot,key='hengce:2026:v1'+(archive?':snapshot':'');
 function upgradeProject(old){
  let q={...old};
@@ -23663,7 +23969,7 @@ function save(){if(archive)return;try{localStorage.setItem(key,JSON.stringify({p
 function tell(t){let el=$('toast');el.textContent=t;el.className='show';clearTimeout(timer);timer=setTimeout(()=>el.className='',3500)}
 function modal(t,h){$('modal').innerHTML=`<div class="spread"><h2>${esc(t)}</h2>${btn('','close','X','icon')}</div>${h}`;if(!$('modal').open)$('modal').showModal()}
 function frame(){
- $('side').innerHTML=`<div class="brand"><svg viewBox="0 0 42 42" width="38" height="38"><rect width="42" height="42" rx="12" fill="#5944d1"/><path fill="#fff" d="M9 23l6-5v14H9zm9-5 6-5v19h-6zm9-6 6-5v25h-6z"/><path fill="#68e4c9" d="m8 12 7-5v7l-7 5z"/></svg><div>ProjEval<small>项目财务评估</small></div>${btn('','menu','X','mobile icon')}</div>${btn('新建项目','new','Plus','new')}${pages.map(([t,i],n)=>(n===0?'<p>项目评估</p>':n===4?'<p>分析与决策</p>':n===7?'<p>工具与资料</p>':'')+btn(t,'go'+n,i,n===view?'on':'')).join('')}<div class="grow"></div><div class="status">${icon('CircleCheck',15)}　${archive?'离线报告 · 临时修改':'v0.2.0 · 本地自动保存'}</div>`;
+ $('side').innerHTML=`<div class="brand"><svg viewBox="0 0 42 42" width="38" height="38"><rect width="42" height="42" rx="12" fill="#5944d1"/><path fill="#fff" d="M9 23l6-5v14H9zm9-5 6-5v19h-6zm9-6 6-5v25h-6z"/><path fill="#68e4c9" d="m8 12 7-5v7l-7 5z"/></svg><div>ProjEval<small>项目可行性研究</small></div>${btn('','menu','X','mobile icon')}</div>${btn('新建项目','new','Plus','new')}${[0,1,11,2,3,4,5,6,7,8,9,10].map(n=>{const [t,i]=pages[n];return (n===0?'<p>项目评估</p>':n===4?'<p>分析与决策</p>':n===7?'<p>工具与资料</p>':'')+btn(t,'go'+n,i,n===view?'on':'')}).join('')}<div class="grow"></div><div class="status">${icon('CircleCheck',15)}　${archive?'离线报告 · 临时修改':'v0.3.0 · 本地自动保存'}</div>`;
  $('top').innerHTML=`<div class="row">${btn('','menu','Menu','mobile icon')}<strong>${pages[view][0]}</strong><span class="crumb">　/　${esc(p.name.slice(0,26))}</span></div><div class="tools">${btn('反馈','feedback','MessageSquare','text desktop')}${btn('','dark',document.documentElement.classList.contains('dark')?'Sun':'Moon','icon')}${btn('保存方案','save','Save','small')}${btn('导出报告','export','Download','primary')}</div>`;
 }
 function chart(a,b=[],labels=[],kind='bar'){
@@ -23675,16 +23981,16 @@ function cashChart(){
  return `<div class="legend"><i class="dot"></i>税后净现金流　<i class="dot alt"></i>累计现金流　　单位：万元</div>`+chart(m.c,m.series.map(x=>x.cum))
 }
 function kpis(){
- return '<div class="panel kpi">'+checks(p,m).slice(0,4).map((x,i)=>`<button data-act="why${i}"><small>${['净现值 NPV','内部收益率 IRR','静态回收期','动态回收期'][i]} ${icon('CircleHelp',14)}</small><strong>${x.v==null?(i===1?'待核查':'未回收'):fmt(x.v)+(x.u==='%'?'%':'')}${x.u==='%'?'':' <span>'+x.u+'</span>'}</strong><span class="${x.pass?'good':'bad'}">${icon(x.pass?'CircleCheck':'TriangleAlert',13)} ${x.pass?'达标':'未达标'}　${x.down?'≤':'≥'} ${x.b} ${x.u}</span></button>`).join('')+'</div>'
+ return '<div class="panel kpi">'+checks(p,m).slice(0,4).map((x,i)=>`<button data-act="why${i}"><small>${['净现值 NPV','内部收益率 IRR','静态回收期','动态回收期'][i]} ${icon('CircleHelp',14)}</small><strong>${x.v==null?(i===1?'待核查':'未回收'):fmt(x.v)+(x.u==='%'?'%':'')}${x.u==='%'||x.v==null?'':' <span>'+x.u+'</span>'}</strong><span class="${x.pass?'good':'bad'}">${icon(x.pass?'CircleCheck':'TriangleAlert',13)} ${x.pass?'达标':'未达标'}　${x.down?'≤':'≥'} ${x.b} ${x.u}</span></button>`).join('')+'</div>'
 }
 function status(){
- let failed=checks(p,m).filter(x=>x.pass===false);if(o.budget&&m.total>o.budget+1e-5)failed.push({title:'总投资预算'});
- return (confirmed?'':'初步测算 · ')+(failed.length?failed.map(x=>x.title).join('、')+'未达标':'适用指标均达标')
+ let failed=assessment(p,m,o).finance.map(title=>({title}));
+ return (confirmed?'':'初步测算 · ')+(failed.length?failed.map(x=>x.title).join('、')+'未达标':'适用财务指标均达标')
 }
 function home(){
  let wave=Array.from({length:24},(_,i)=>`<path d="M0 ${135+5*i}C250 ${120+i*4} 270 ${-96+7*i} 500 ${60+3*i}S780 ${118-9*i} 900 4"/>`).join('');
- return `<section class="hero"><svg class="wave" viewBox="0 0 900 250" preserveAspectRatio="none" fill="none" stroke="#c8d1ff" stroke-width="1">${wave}</svg><div class="spread"><h1>从一个想法，到一份投资方案</h1>${btn('载入案例','new','Library','text')}</div><p>描述项目或导入资料，自动测算收益、识别风险并比较备选方案。</p><div class="prompt"><textarea id="desc" aria-label="项目描述" placeholder="例如，在南京开一家咖啡店，预算 50 万元，贷款比例 30%，5 年内回本">${esc(desc)}</textarea>${btn('导入资料','import','Upload','icon')}<select id="mode" aria-label="生成模式">${opts(['极速模式','标准模式','专业模式'],mode)}</select>${btn('一键生成方案','generate','Sparkles','primary')}</div></section>
- <div class="spread head"><div class="row"><h2>${esc(p.name)}</h2><span class="tag">${esc(p.mode)}</span></div><div class="row">${btn('编辑参数','go1','Settings2','text')}${btn('查看报告','go2','ArrowRight','small')}</div></div>${kpis()}<div class="two">${panel('项目现金流',cashChart(),btn('逐年明细','tab11','ArrowUpRight','text'))}${panel('项目概览',[['总投资',fmt(m.total)+' 万元'],['资本金',fmt(m.capital)+' 万元'],['建设期 / 运营期',p.build+' 年 / '+p.years+' 年'],['折现率',p.discount+'%'],['最低偿债备付率',m.minDS==null?'不适用':fmt(m.minDS)+' 倍']].map(([t,v])=>`<div class="check"><small>${t}</small><strong>${v}</strong></div>`).join('')+`<div class="band">${status()}</div>`,btn('寻优','go5','Target','text'))}</div>${panel('快速试算',slider(),btn('对比方案','go6','Scale','text'))}`
+ return `<section class="hero"><svg class="wave" viewBox="0 0 900 250" preserveAspectRatio="none" fill="none" stroke="#c8d1ff" stroke-width="1">${wave}</svg><div class="spread"><h1>新建项目评估</h1>${btn('载入案例','new','Library','text')}</div><p>输入项目需求，生成可研初稿、财务附表和备选方案。</p><div class="prompt"><textarea id="desc" aria-label="项目描述" placeholder="例如，在南京开一家咖啡店，预算 50 万元，贷款比例 30%，5 年内回本">${esc(desc)}</textarea>${btn('导入资料','import','Upload','icon')}<select id="mode" aria-label="生成模式">${opts(['极速模式','标准模式','专业模式'],mode)}</select>${btn('一键生成方案','generate','Sparkles','primary')}</div></section>
+ <div class="spread head"><div class="row"><h2>${esc(p.name)}</h2><span class="tag">${esc(p.mode)}</span></div><div class="row">${btn('编辑参数','go1','Settings2','text')}${btn('可研分析','go11','Layers','text')}${btn('查看报告','go2','ArrowRight','small')}</div></div>${kpis()}<div class="two">${panel('项目现金流',cashChart(),btn('逐年明细','tab11','ArrowUpRight','text'))}${panel('项目概览',[['总投资',fmt(m.total)+' 万元'],['资本金',fmt(m.capital)+' 万元'],['建设期 / 运营期',p.build+' 年 / '+p.years+' 年'],['折现率',p.discount+'%'],['最低偿债备付率',m.minDS==null?'不适用':fmt(m.minDS)+' 倍']].map(([t,v])=>`<div class="check"><small>${t}</small><strong>${v}</strong></div>`).join('')+`<div class="band">${esc(assessment(p,m,o).headline)} · ${status()}</div>`,btn('寻优','go5','Target','text'))}</div>${panel('快速试算',slider(),btn('对比方案','go6','Scale','text'))}`
 }
 function slider(){return `<p>调整单价查看净现值变化，原方案保持不变。年度收入覆盖值同步按比例试算。</p><div class="row"><input type="range" id="trial" min="-40" max="40" value="0" aria-label="售价变化"><strong id="trialVal">0%　净现值 ${fmt(m.npv)} 万元</strong>${btn('应用变化','applyTrial','','small')}</div>`}
 function fields(g,obj,errors={}){
@@ -23759,8 +24065,8 @@ function library(compare){
  (compare?panel('并排核对',a.length?compareRows([{n:'当前',m,p},...a.map(x=>({n:x.n,m:calc(x.p),p:x.p}))]):'<p>请保存不同方案，或从自动寻优结果中选择。</p>',btn('自动寻优','go5','Target','text')):'')+
  panel('我的方案',vault.map((x,i)=>`<div class="check"><label class="break"><input type="checkbox" data-compare="${i}" ${x.include!==false?'checked':''}> ${esc(x.n)}<small>${esc(x.p.mode)} · ${esc(x.date)}</small></label><div class="row">${btn('载入','restore'+i,'','small')+btn('','del'+i,'Trash2','icon')}</div></div>`).join('')||'<p>还没有保存的方案。当前草稿会单独暂存。</p>',btn('撤销上次操作','undo','Undo2','text'))
 }
-function reportText(){
- const f=m.atFull,failed=checks(p,m).filter(x=>x.pass===false),goal=p.annual?null:reverse(p,'price','npv',0);
+function financialText(){
+ const f=m.atFull,failed=assessment(p,m,o).finance,goal=p.annual?null:reverse(p,'price','npv',0);
  let result=[
  ['项目概况',p.name+'，'+p.industry+'。'+(p.location?'地点为'+p.location+'。':'')+'采用'+p.mode+'口径，建设 '+p.build+' 年，运营 '+p.years+' 年。'+p.note],
  ['建设背景与市场假设','按年设计销量 '+fmt(p.qty)+' '+p.unit+'、含税单价 '+fmt(p.price,5)+' 万元测算。运营负荷为 '+p.load+'%，后续沿用末值。'+(p.annual?'收入使用逐年覆盖值。':'')+'市场需求与建设必要性须结合订单、客流或行业资料核实。'],
@@ -23768,17 +24074,18 @@ function reportText(){
  ['盈利能力与偿债能力','项目税后净现值 '+fmt(m.npv)+' 万元，内部收益率 '+(m.irr==null?m.why:fmt(m.irr)+'%')+'，净年值 '+fmt(m.nav)+' 万元。最高负荷首年的总投资收益率 '+fmt(m.roi)+'%，资本金净利润率 '+fmt(m.roe)+'%。最低利息备付率 '+fmt(m.minIC)+'，最低偿债备付率 '+fmt(m.minDS)+'。'],
  ['风险与盈亏平衡','最高负荷首年的盈亏平衡负荷为 '+(f.bep==null?'无法按当前数据分解':fmt(f.bep)+'%')+'。'+(goal!=null?'保持其他输入不变，净现值为零时，含税单价约为 '+fmt(goal,6)+' 万元。':'')+(risk?'在 '+o.count+' 次模拟中，负净现值占 '+fmt(risk.loss)+'%，出现资金缺口占 '+fmt(risk.short)+'%。价格、销量、成本及投资使用独立对称三角分布，波动上限分别为 '+[o.priceRisk,o.qtyRisk,o.costRisk,o.capRisk].join('%、')+'%，随机种子 '+o.seed+'。':'')],
  ['方案比选',opt?.picks.length?opt.picks.map(({name,item:x})=>name+'方案的建设投资为 '+fmt(x.q.cap)+' 万元，借款占比 '+x.q.loan+'%，净现值 '+fmt(x.m.npv)+' 万元。').join('\n'):'当前约束下尚无可推荐的备选方案。'],
- ['综合评价与建议',status()+'。'+(failed.length?'优先复核未达标项，逐一测试缩减投资、调整售价或延长还款期的可行性。':'进一步核实销售假设，并检查压力情景中的资金需求。')+(m.minCash<-.01?'累计最大资金缺口 '+fmt(-m.minCash)+' 万元。':'')],
+ ['综合评价与建议',(failed.length?'优先复核未达标项，逐一测试缩减投资、调整售价或延长还款期的可行性。':'进一步核实销售假设，并检查压力情景中的资金需求。')+(m.minCash<-.01?'累计最大资金缺口 '+fmt(-m.minCash)+' 万元。':'')],
  ['资料来源与边界',p.source+'。'+(p.mode==='历史口径'?'按历史表的实际所得税计算项目现金流，末期流贷依原表未扣还本。':'项目税后现金流采用不计融资利息的调整所得税。流资贷款在期末偿清。')+'采用'+p.timing+'，经营现金流年末归集。横线表示未回收、无可用解或不适用。']
  ];
  if(review)result.push(['补充分析（模型生成，待复核）',review]);return result
 }
+function reportText(){return studyChapters(p,m,financialText(),o)}
 function printTables(){return tables(m).slice(1).map(([n,t])=>{let out='';for(let i=1;i<t[0].length;i+=6)out+='<div class="sheet"><h3>'+n+'</h3>'+table(t.map(a=>[a[0],...a.slice(i,i+6)]))+'</div>';return out}).join('')}
 function report(){
  let rows=[['指标','实测','基准','结论'],...checks(p,m).map(x=>[x.title,x.v==null?(x.down?'未回收':'—'):fmt(x.v)+x.u,(x.down?'≤ ':'≥ ')+x.b+x.u,x.pass==null?'不适用':x.pass?'达标':'未达标'])];
- return title(p.name+' · 财务评价报告',p.mode+'　/　'+mode,btn('修改参数','go1','Pencil','noPrint')+btn('导出','export','Download','primary noPrint'))+
- `<div class="band">${status()}。${!confirmed?'输入含待核实假设。':''}</div>`+'<div class="noPrint">'+kpis()+'</div>'+panel('评价依据',table(rows)+table(tables(m)[0][1]))+
- panel('项目现金流',cashChart())+recommendations()+panel('可行性研究初稿','<div class="article">'+reportText().map(([t,h])=>'<h3>'+t+'</h3><p>'+esc(h)+'</p>').join('')+'</div>')+panel('敏感性分析',table(sensitivity())+`<div class="noPrint">${slider()}</div>`)+`<div class="reportOnly">${printTables()}</div>`
+ return title(p.name+' · 可行性研究报告',p.mode+'　/　'+mode,btn('修改参数','go1','Pencil','noPrint')+btn('导出','export','Download','primary noPrint'))+
+ studySummary(p,m)+'<div class="noPrint">'+kpis()+'</div>'+panel('评价依据',table(rows)+table(tables(m)[0][1]))+
+ panel('项目现金流',cashChart())+recommendations()+panel(reportMode(p)+' · 可行性研究初稿',studyArticle(),btn('编辑资料','go11','Pencil','text noPrint'))+panel('敏感性分析',table(sensitivity())+`<div class="noPrint">${slider()}</div>`)+`<div class="reportOnly">${printTables()}</div>`
 }
 function quiz(){
  const scenarios=[['基准',p],['售价下降 10%',change(p,'price',-.1)],['成本上升 10%',change(p,'mat',.1)]];
@@ -23788,7 +24095,7 @@ function quiz(){
  panel('复核依据','<p>'+esc(p.source)+'</p><p>投资时点为'+esc(p.timing)+'，项目折现率 '+p.discount+'%，资本金折现率 '+p.eDiscount+'%。</p>',btn('导入工作簿','import','Upload','text'))
 }
 function guide(){
- return title('使用指南','所有演示数据都可以修改。',btn('体验生产线案例','course','Calculator','primary'))+panel('第一次使用',`<div class="article"><h3>从已有资料开始</h3><p>在工作台直接点击一键生成，会评估当前参数。输入新描述时，写明行业、建设投资、单价、销量和时间。识别出行业将采用相应示例，否则采用通用模板。写明总预算时，系统自动为利息和流动资金预留额度。明确填写的建设投资保留原值。回本期限、借款比例上限、最低内部收益率可自动带入寻优。</p><h3>选择生成方式</h3><p>极速模式沿用未填写的假设；标准模式集中复核核心参数；专业模式需要先确认参数与来源。带有假设的结果仅供试算。切换项目可从档案撤销上一次载入。</p><h3>核对计算</h3><p>点击净现值或回收期查看代入明细。四年期简例的单价从 60 改为 50 后，净现值应从 267.95 变为 −49.04 万元。完整示例采用本地历史工作簿，静态与动态回收期基准为 5 年与 5.7 年。不同项目应按各自的评价基准复核。</p><h3>比较与交付</h3><p>保存基准方案，在方案寻优中设置约束，采用新方案后打开方案对比。Excel 为可编辑的数值快照。交互报告可离线再算，JSON 备份包含档案。PDF 请在打印窗口选择另存为 PDF。</p><h3>文件与隐私</h3><p>支持本站 Excel 参数页、历史工作簿、JSON 备份，以及含文本的 Word、PDF、TXT、CSV。扫描件需先转文字。数据在当前浏览器保存，清除缓存前请备份。智能助手需自行提供服务，仅点击发送才联网。</p></div>`)+panel('资料与许可','<p>参考历史测算工作簿及 <a href="https://bclee012.github.io/project-financial-analysis/usage-guide.html" target="_blank" rel="noopener">公开财务评估工具说明</a>。图标 Lucide，文件处理 PDF.js、JSZip、docx。许可证见发布目录 vendor。</p>')
+ return title('使用指南','所有演示数据都可以修改。',btn('体验历史案例','course','Calculator','primary'))+panel('第一次使用',`<div class="article"><h3>编制可研报告</h3><p>在“可研分析”里填写可获得需求、选址、设备和团队配置。专业版按企业投资项目结构分为 10 章，工程版展开为 17 个专题。核验状态是填报记录，系统未自动查证资料。调整后点击“应用并生成报告”。</p><h3>从已有资料开始</h3><p>在工作台直接点击一键生成，会评估当前参数。输入新描述时，写明行业、建设投资、单价、销量和时间。识别出行业将采用相应示例，否则采用通用模板。写明总预算时，系统自动为利息和流动资金预留额度。明确填写的建设投资保留原值。回本期限、借款比例上限、最低内部收益率可自动带入寻优。</p><h3>选择生成方式</h3><p>极速模式沿用未填写的假设；标准模式集中复核核心参数；专业模式需要先确认参数与来源。带有假设的结果仅供试算。切换项目可从档案撤销上一次载入。</p><h3>核对计算</h3><p>点击净现值或回收期查看代入明细。四年期简例的单价从 60 改为 50 后，净现值应从 267.95 变为 −49.04 万元。完整示例采用本地历史工作簿，静态与动态回收期基准为 5 年与 5.7 年。不同项目应按各自的评价基准复核。</p><h3>比较与交付</h3><p>保存基准方案，在方案寻优中设置约束，采用新方案后打开方案对比。Excel 为可编辑的数值快照。交互报告可离线再算，JSON 备份包含档案。PDF 请在打印窗口选择另存为 PDF。</p><h3>文件与隐私</h3><p>支持本站 Excel 参数页、历史工作簿、JSON 备份，以及含文本的 Word、PDF、TXT、CSV。扫描件需先转文字。数据在当前浏览器保存，清除缓存前请备份。智能助手需自行提供服务，仅点击发送才联网。</p></div>`)+panel('资料与许可','<p>结构参考 <a href="https://www.ndrc.gov.cn/xxgk/zcfb/ghxwj/202304/P020230407401908613786.pdf" target="_blank" rel="noopener">企业投资项目可行性研究报告编写参考大纲</a> 及 <a href="https://bclee012.github.io/project-financial-analysis/usage-guide.html" target="_blank" rel="noopener">公开财务评估工具说明</a>。图标 Lucide，文件处理 PDF.js、JSZip、docx。许可证见发布目录 vendor。</p>')
 }
 
 
@@ -23796,7 +24103,7 @@ function render(n=view,scroll=true){
  view=n;$('modal').close();$('side').classList.remove('open');m=calc(p);frame();
  if([2,5].includes(n))opt??=optimize(p,o);
  if([2,4].includes(n))risk??=simulate(p,o);
- $('page').innerHTML=[home,()=>edit(),report,sheetView,riskView,optView,()=>library(true),()=>library(false),quiz,guide,assistantPage][n]();
+ $('page').innerHTML=[home,()=>edit(),report,sheetView,riskView,optView,()=>library(true),()=>library(false),quiz,guide,assistantPage,studyView][n]();
  if(scroll)window.scrollTo(0,0);
 }
 function stash(){previous={p,o,vault:structuredClone(vault),origins,review,confirmed}}
@@ -23818,9 +24125,16 @@ function settings(g){
  o=a;risk=opt=null;save()
 }
 function exportDialog(){modal('导出与备份','<p>当前方案的报告与附表使用同一组数据。分享前请检查项目名称、个人信息及备注。</p><div class="choices">'+btn('Excel 工作簿','xlsx','FileSpreadsheet')+btn('Word 报告','word','FileText')+btn('打印 / PDF','print','Printer')+btn('交互式 HTML','html','ChartSpline')+btn('项目与档案备份','backup','Save')+'</div>')}
-function newDialog(){modal('新建项目或载入案例',`<p>历史口径</p><div class="choices">${btn('生产线投资案例','course','Calculator','primary')+btn('四年期简例','simple','Calculator')}</div><p>选择行业模板。数值为演示假设，载入后可立即修改。</p><div class="choices">${Object.keys(templates).map((n,i)=>btn(n,'tpl'+i)).join('')}</div>${btn('导入已有资料','import','Upload')}`)}
+function newDialog(){modal('新建项目或载入案例',`<p>内置案例</p><div class="choices">${btn('精密部件扩产','demo','Factory','primary')+btn('历史投资案例','course','Calculator')+btn('四年期简例','simple','Calculator')}</div><p>选择行业模板。数值为演示假设，载入后可立即修改。</p><div class="choices">${Object.keys(templates).map((n,i)=>btn(n,'tpl'+i)).join('')}</div>${btn('导入已有资料','import','Upload')}`)}
 let solution,changeSet=null;
 async function action(a){
+ if(view===11&&studyDirty&&!['resetStudy','applyStudy','menu','dark','close'].includes(a)){
+  if(['save','export','go2'].includes(a)){tell('请先点击“应用并生成报告”，以使用最新资料。');return}
+  if(!window.confirm('可研资料尚未应用，确定放弃这些修改吗？'))return;
+  studyDirty=false
+ }
+ if(researchActions(a))return;
+ if(a==='demo')return apply(demoProject());
  let i=Number(a.match(/\d+$/)?.[0]);
  if(a.startsWith('go'))return render(i);
  if(a.startsWith('why'))return why(i);
@@ -23833,16 +24147,16 @@ async function action(a){
  case 'menu':$('side').classList.toggle('open');break;
  case 'dark':document.documentElement.classList.toggle('dark');localStorage.setItem('hc-dark',document.documentElement.classList.contains('dark'));frame();break;
  case 'feedback':modal('记录使用反馈','<p>反馈将下载到本机，可由你自行分享给项目维护者。</p><textarea id="feedback" rows="5" placeholder="操作步骤、遇到的问题、期望结果"></textarea>'+btn('下载反馈','feedbackFile','Download'));break;
- case 'feedbackFile':download('ProjEval反馈.txt','ProjEval v0.2.0\n'+$('feedback').value);$('modal').close();break;
+ case 'feedbackFile':download('ProjEval反馈.txt','ProjEval v0.3.0\n'+$('feedback').value);$('modal').close();break;
  case 'new':newDialog();break;
  case 'close':$('modal').close();break;
- case 'course':apply({...course});break;
+ case 'course':apply({...course,study:{format:'工程版'}});break;
  case 'simple':apply({...simple});break;
  case 'generate':mode=$('mode').value;desc=$('desc').value;prepare(desc.trim()?readText(desc,p):p);break;
  case 'reviewParams':editor=tempP;render(1);break;
  case 'confirm':if($('verified')&&!$('verified').checked){$('verified').focus();return}apply(tempP,2,!!$('verified'));break;
  case 'discard':editor=null;render(0);break;
- case 'apply':{let q=collect(editor||p);if(mode==='专业模式')editor=q;if(q.mode==='专业评估'&&q.source===course.source)q.source='由示例数据调整，待核实';if(mode==='专业模式')prepare(q);else apply(q,2);break}
+ case 'apply':{let q=collect(editor||p);if(mode==='专业模式')editor=q;if(q.study)q.study=alignStudy(q);if(q.mode==='专业评估'&&q.source===course.source)q.source='由示例数据调整，待核实';if(mode==='专业模式')prepare(q);else apply(q,2);break}
  case 'applyTrial':apply(change(p,'price',+$('trial').value/100),view);break;
  case 'simulate':settings(7);render(4,false);$('page').lastElementChild.scrollIntoView({block:'center'});break;
  case 'opt':settings(6);render(5,false);$('page').children[2].scrollIntoView({block:'start'});break;

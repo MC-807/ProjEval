@@ -6,7 +6,7 @@ const xml=s=>'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+s;
 function col(i){return (i>=26?col(Math.floor(i/26)-1):'')+String.fromCharCode(65+i%26)}
 async function excel(){
  const z=new JSZip(),ns='http://schemas.openxmlformats.org/',rel=ns+'officeDocument/2006/relationships',ss=ns+'spreadsheetml/2006/main',pkg=ns+'package/2006/',mime='application/vnd.openxmlformats-officedocument.spreadsheetml.';
- let sheetsOut=[['项目参数',[['字段','输入值','单位','字段代码'],...Object.keys(course).map(k=>[label[k],p[k],unit[k],k])]],...tables(m),['单因素敏感性',sensitivity()],['说明',reportText()]];
+ let sheetsOut=[['项目参数',[['字段','输入值','单位','字段代码'],...Object.keys(course).map(k=>[label[k],p[k],unit[k],k]),...studyRows(p)]],...tables(m),['单因素敏感性',sensitivity()],['可研报告',[['章节','研究内容'],...reportText()]],['需求与销量',forecastTable(p,m)],['建设进度',planTable(p)]];
  let workbook='',rels='',types='';
  sheetsOut.forEach(([name,rows],i)=>{
  let id=i+1,path='worksheets/sheet'+id+'.xml';
@@ -27,9 +27,9 @@ async function excel(){
 }
 async function word(){
  const d=docx,para=(s,size=22,bold=false)=>new d.Paragraph({spacing:{after:140,before:bold?200:0},children:[new d.TextRun({text:String(s),font:'Microsoft YaHei',size,bold,color:bold?'443897':'192240'})]});
- let blocks=[para(p.name,38,true),para('项目财务评价报告　·　'+status(),24,true)];
+ let blocks=[para(p.name,38,true),para('可行性研究报告　·　'+reportMode(p)+'　·　'+assessment(p,m,o).headline,24,true)];
  for(let [h,v] of reportText()){blocks.push(para(h,28,true));for(let line of v.split('\n'))blocks.push(para(line))}
- for(let [h,rows] of [...tables(m),['单因素敏感性',sensitivity()]]){
+ for(let [h,rows] of [['需求与销量',forecastTable(p,m)],['建设进度',planTable(p)],...tables(m),['单因素敏感性',sensitivity()]]){
  blocks.push(para(h,28,true));
  for(let j=1;j<rows[0].length;j+=5){
  let tr=rows.map((row,i)=>new d.TableRow({tableHeader:!i,children:[row[0],...row.slice(j,j+5)].map((s,k)=>new d.TableCell({children:[para(typeof s==='number'?fmt(s):s??'—',17,!i||!k)]}))}));
@@ -37,6 +37,7 @@ async function word(){
  }}
  blocks.push(para('参数附录 · 用于重新测算',28,true));
  for(let k of Object.keys(course))blocks.push(para(label[k]+(unit[k]?'（'+unit[k]+'）':'')+' ['+k+'] = '+String(p[k]).replace(/[\r\n]/g,' '),18));
+ for(let [title,value,,id] of studyRows(p))blocks.push(para(title+' ['+id+'] = '+value.replace(/[\r\n]/g,' '),18));
  let file=new d.Document({creator:'ProjEval',title:p.name,sections:[{children:blocks}]});
  return d.Packer.toBlob(file)
 }
@@ -61,7 +62,7 @@ function cleanP(q){
  let a={};for(let [k,v] of Object.entries(course)){
  let x=q[k]??v;if(typeof v==='number')x=Number(x);else x=String(x).slice(0,5000);
  if(lists[k]&&!lists[k].includes(x))throw Error('请检查 '+label[k]);a[k]=x
- }return a
+ }if(q.study)a.study=normalizeStudy(q.study);return a
 }
 async function workbook(file){
  let z=await unzip(file),xmlFile=async n=>parsed(await z.file('xl/'+n).async('string'));
@@ -74,7 +75,7 @@ async function workbook(file){
  }return cells}
  let a=await sheet(1);
  if(a.D1==='字段代码'){
- let q={};for(let i=2;i<120;i++)if(Object.hasOwn(course,a['D'+i]))q[a['D'+i]]=a['B'+i];return prepare({...cleanP(q),constraints:{}})
+ let q={study:{}};for(let i=2;i<230;i++){let k=a['D'+i];if(Object.hasOwn(course,k))q[k]=a['B'+i];if(k?.startsWith('study_'))q.study[k.slice(6)]=a['B'+i]}return prepare({...cleanP(q),constraints:{}})
  }
  if(names[0]==='基础数据'&&names[15]==='汇总表'){
  return reconcileClass(sheet,a,names)
@@ -100,7 +101,8 @@ async function readFile(f){
  let z=await unzip(f);t=[...parsed(await z.file('word/document.xml').async('string')).getElementsByTagName('w:p')].map(x=>x.textContent).join('\n');
  let appendix=t.split('参数附录 · 用于重新测算').at(-1);
  if(appendix!==t){
- let data=Object.fromEntries([...appendix.matchAll(/\[([a-zA-Z]+)\] = (.*)$/gm)].map(m=>[m[1],m[2]]));
+ let data=Object.fromEntries([...appendix.matchAll(/\[([a-zA-Z_]+)\] = (.*)$/gm)].map(m=>[m[1],m[2]]));
+ data.study=Object.fromEntries(Object.entries(data).filter(([k])=>k.startsWith('study_')).map(([k,v])=>[k.slice(6),v]));
  if(Object.keys(course).every(k=>Object.hasOwn(data,k)))return prepare({...cleanP(data),constraints:{}});
  }
  }

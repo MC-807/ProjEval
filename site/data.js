@@ -72,6 +72,25 @@ function readText(text,base){
  if(found.years)found.term=Math.min(found.years,found.term||p.term);
  let name=text.match(/项目名称[：:\s]+([^\n，。]{2,35})/);found.name=name?name[1]:text.trim().split(/[\n，。]/)[0].slice(0,30)||p.name;
  let result={...p,...found,source:'本地提取 · '+Object.keys(found).map(k=>label[k]).join('、')+'。其余为'+p.industry+'模板假设，待核实'+(customers&&!days?'。按每年营业 365 天折算':'')};
+ if(text.length<=1500){
+  const s={};
+  let site=text.match(/(?:选址|建设地点|项目地点|地点)[在为 ：:]*([^，,。；;\n]{2,35})/);
+  if(site)result.location=site[1];
+  let quantity=text.match(/(?:首年需求|首年订单|首年预计销量)[量为 ：:约]*(\d+(?:\.\d+)?)\s*(万|千)?/);
+  let growth=text.match(/需求年增长[率为 ：:约]*(-?\d+(?:\.\d+)?)\s*%/);
+  let headcount=text.match(/(?:定员|员工|聘用|招聘|雇用|团队)[共为 ：:约]*(\d+)\s*人/);
+  let salary=text.match(/(?:人均年薪|人均年工资)[酬为 ：:约]*(\d+(?:\.\d+)?)\s*(万|元)/);
+  if(quantity)s.demand=String(+quantity[1]*({万:10000,千:1000}[quantity[2]]||1));
+  if(quantity&&growth&&Math.abs(+growth[1])<=100)s.trend=growth[1];
+  if(headcount&&salary){
+   s.staff=headcount[1];s.salary=String(+salary[1]/(salary[2]==='元'?10000:1));result.wages=s.staff*s.salary
+  }
+  if(/年租金|月租金|每月租金/.test(text)&&found.fixed!=null)s.rent=String(found.fixed);
+  if(Object.keys(s).length){
+   result.study=s;
+   result.source+='。从描述提取'+[s.demand?'需求':'',s.staff?'用工':'',s.rent?'租金':''].filter(Boolean).join('、')+'，详见可研分析。'
+  }
+ }
  let req={},budget=text.match(/(?:总预算|预算|总投资)(?:上限|不超过|控制在|为|约|[ ：:])*([\d.]+)\s*(亿|万|千|元)?/);
  if(lim)req.maxPay=+lim[1];
  let loanLimit=text.match(/(?:贷款|借款|负债)(?:比例|占比|率)?(?:不超过|最高|上限)\s*([\d.]+)\s*%/);
