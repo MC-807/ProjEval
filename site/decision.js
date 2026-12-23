@@ -62,10 +62,10 @@ function optimize(p,o){
  for(let x of options)x.norm=x.vector.map((v,i)=>(v-bound[i][0])/(bound[i][1]-bound[i][0]||1));
  let weights=[[35,20,15,30],[100,0,0,0],[0,100,0,0],[0,0,100,0],[0,0,0,100],seq(o.weights)][goals.indexOf(o.goal)];
  let picks=[];
- for(let [name,w] of [[o.goal,weights],['稳健型',[10,10,15,65]],['进取型',[75,15,5,5]],['均衡型',[35,20,15,30]]]){
+ for(let [name,w] of [[o.goal===goals[0]?'均衡型':o.goal,weights],['稳健型',[10,10,15,65]],['进取型',[75,15,5,5]],['均衡型',[35,20,15,30]]]){
  let score=x=>sum(x.norm.map((y,i)=>y*w[i]));
  let best=options.filter(x=>!picks.some(z=>z.item===x)).sort((a,b)=>score(b)-score(a))[0];
- if(best&&picks.length<3)picks.push({name,item:best});
+ if(best&&picks.length<3&&!picks.some(z=>z.name===name))picks.push({name,item:best});
  }
  let peak=-Infinity;
  let frontier=options.slice().sort((a,b)=>a.risk-b.risk||b.m.npv-a.m.npv).filter(x=>{if(x.m.npv<=peak)return false;peak=x.m.npv;return true});

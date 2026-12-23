@@ -1,0 +1,61 @@
+const pw=require('playwright'),path=require('node:path'),fs=require('node:fs'),{pathToFileURL}=require('node:url'),assert=require('node:assert/strict');
+const JSZip=require('../site/vendor/jszip.min.js');
+(async()=>{
+ const b=await pw.chromium.launch({executablePath:process.env.EDGE_PATH||'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless:true});
+ try{
+ const pg=await b.newPage({viewport:{width:1440,height:960}}),errors=[];
+ pg.on('pageerror',e=>errors.push(e.message));
+ pg.setDefaultTimeout(9000);
+ const out=process.env.TEST_OUT||path.resolve('../tmp/projeval-check');
+ fs.mkdirSync(out,{recursive:true});
+ const pdf=await b.newPage();
+ await pdf.setContent('<meta charset="utf-8"><p>贷款利率4.2%</p>');
+ const rate=await pdf.pdf();
+ await pdf.close();
+ const file=(name,content)=>({name,mimeType:'application/octet-stream',buffer:Buffer.from(content)});
+ const doc=new JSZip();
+ doc.file('word/document.xml','<w:document xmlns:w="urn:test"><w:p><w:r><w:t>合同月租 9500 元</w:t></w:r></w:p></w:document>');
+ const xls=new JSZip();
+ xls.file('xl/workbook.xml','<workbook xmlns:r="urn:test"><sheets><sheet name="封面" r:id="r1"/><sheet name="客流" r:id="r2"/></sheets></workbook>');
+ xls.file('xl/_rels/workbook.xml.rels','<Relationships><Relationship Id="r1" Target="worksheets/sheet1.xml"/><Relationship Id="r2" Target="/xl/worksheets/sheet3.xml"/></Relationships>');
+ xls.file('xl/worksheets/sheet1.xml','<worksheet/>');
+ xls.file('xl/worksheets/sheet3.xml','<worksheet><row><c r="A1" t="inlineStr"><is><t>全年营业</t></is></c><c r="B1"><v>300</v></c><c r="C1" t="inlineStr"><is><t>天</t></is></c></row></worksheet>');
+ const click=a=>pg.locator('[data-act="'+a+'"]:visible').first().click();
+ const snap=f=>pg.screenshot({path:path.join(out,f+'.png')});
+ await pg.goto(pathToFileURL(path.resolve('index.html')).href);
+ await click('coffee');await click('generate');await snap('verify');await click('confirm');
+ assert.deepEqual(await pg.evaluate(()=>[p.qty,p.fixed,o.maxPay]),[45000,9.6,3]);
+ await snap('coffee');
+ await click('go0');await pg.selectOption('#mode','极速模式');
+ await pg.fill('#desc','奶茶店，月租8000');await click('generate');
+ assert.match(await pg.locator('dialog').innerText(),/单位待核/);await click('close');
+ await pg.fill('#desc','南京咖啡店，预算30万元，月租8000元');
+ await pg.setInputFiles('#upload',[file('客流表.xlsx',await xls.generateAsync({type:'nodebuffer'})),file('合同.docx',await doc.generateAsync({type:'nodebuffer'})),file('清单.txt','单价18元，每天卖150杯，希望三年内回本'),file('利率.pdf',rate)]);
+ await pg.waitForSelector('dialog[open],#toast.show');
+ console.log(await pg.locator('dialog').innerText(),await pg.locator('#toast').innerText());
+ await click('resolve');assert.equal(await pg.evaluate(()=>p.fixed),9.6);
+ await pg.selectOption('[data-conflict="fixed"]','1');await click('resolve');
+ await pg.waitForSelector('.briefLine');
+ console.log(await pg.evaluate(()=>[p.qty,p.fixed,p.rate,o.maxPay,p.trace.fields.qty,briefing(p,m,o,opt)]));
+ assert.deepEqual(await pg.evaluate(()=>[p.qty,p.fixed,p.rate,o.maxPay]),[45000,11.4,4.2,3]);
+ await pg.reload();await click('go2');
+ assert.match(await pg.locator('.trace').textContent(),/客流表.xlsx/);
+ await pg.setViewportSize({width:390,height:844});await snap('small');
+ assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=390));
+ const [d]=await Promise.all([pg.waitForEvent('download'),click('bundle')]);
+ const zipPath=path.join(out,'bundle.zip');await d.saveAs(zipPath);
+ const z=await JSZip.loadAsync(fs.readFileSync(zipPath),{checkCRC32:true});assert.equal(Object.keys(z.files).length,4);
+ const content=await z.file('决策摘要与方案比较.txt').async('string');
+ assert.match(content,/经营门槛/);assert.match(content,/主要风险/);assert.match(content,/45000|45,000/);
+ const w=await JSZip.loadAsync(await z.file('项目可研报告.docx').async('nodebuffer'));
+ const xml=await w.file('word/document.xml').async('string');
+ for(const word of ['决策摘要','合同.docx','利率.pdf','参数依据','方案比较'])assert.ok(xml.includes(word),word);
+ const wb=await JSZip.loadAsync(await z.file('财务测算与方案比较.xlsx').async('nodebuffer'));
+ assert.match(await wb.file('xl/workbook.xml').async('string'),/决策摘要.*方案比较.*参数依据/);
+ const html=path.join(out,'report04.html');fs.writeFileSync(html,await z.file('交互报告.html').async('string'));
+ await pg.goto(pathToFileURL(html).href);
+ assert.deepEqual(await pg.evaluate(()=>[p.qty,p.fixed,p.rate,o.maxPay,vault.length]),[45000,11.4,4.2,3,0]);
+ assert.deepEqual(errors,[]);
+ console.log('通过：混合导入、极速冲突拦截、参数追踪、移动端、交付包和离线回读。')
+ }finally{await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

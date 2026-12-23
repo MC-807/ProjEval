@@ -38,3 +38,19 @@ main:has(#feas){padding-bottom:110px}#preview h3{margin-top:20px}#preview .check
 @media(max-width:1060px){#feas{grid-template-columns:1fr}}
 @media(max-width:580px){#feas .studyFormat{grid-template-columns:1fr;gap:8px}#feas .fields{grid-template-columns:1fr}.sticky{bottom:2px}.sticky .row{flex-wrap:wrap}.sticky button{font-size:13px;padding-inline:10px}.synthesis h2{font-size:20px}.track>div{font-size:10px}}
 @media print{.synthesis,.gantt,.gantt>div,.check{break-inside:avoid}.track>div{print-color-adjust:exact}.chapter{border:0}.chapter p{orphans:3;widows:3}.band{margin:5px 0}.sheet{break-before:auto}.reportOnly h3{margin-top:24px}}
+
+.prompt textarea{height:66px}
+.intakeHelp{position:relative;color:#f0efff;font-size:13px;margin-top:9px}
+.intakeHelp button{color:white;text-decoration:underline;text-underline-offset:4px}
+.intakeHelp button:hover{color:var(--ink);background:var(--paper)}
+.trace{margin:14px 0 0}.trace summary{font-size:14px}
+.trace td,.trace th{text-align:left;white-space:normal;overflow-wrap:anywhere}
+.trace td:last-child{min-width:170px;max-width:500px}.trace td:first-child{min-width:95px}
+.trace td:nth-child(2),.trace td:nth-child(3){min-width:90px}
+dialog .trace .scroll{max-height:40vh}
+.conflict{display:block;margin:14px 0;font-weight:600}
+.conflict select{margin:6px 0;font-weight:400}
+.briefLine{display:grid;grid-template-columns:90px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.briefLine strong{color:var(--accent)}
+@media(max-width:580px){.briefLine{grid-template-columns:1fr;gap:4px}.intakeHelp button{padding:3px}.prompt button,.prompt select{padding:7px 5px}}
+@media print{.briefLine{break-inside:avoid}}

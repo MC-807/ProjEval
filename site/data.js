@@ -51,63 +51,123 @@ function audit(p,m){
  const gap=f=>Math.max(...m.rows.map(r=>Math.abs(f(r))));
  return [['资产与负债权益配平',gap(r=>r.gap)],['筹资与投资相符',gap(r=>(r.cost||0)+(r.change||0)-r.own-(r.borrow||0)-(r.draw||0))],['累计现金流折现复核',Math.abs(pv(m.c,p.discount/100)-m.npv)],['税前与税后现金流差额',gap(r=>m.series[r.i].pre-m.series[r.i].post-(r.adjTax||0))],['还本计划结清',Math.abs(m.rows.at(-1).debt)],['资金来源与运用',gap(r=>r.sources-r.uses-(r.free||0))]]
 }
-function readText(text,base){
- text=text.replace(/(\d),(?=\d{3}(?:[.,\s万亿千元吨件]|$))/g,'$1').replace(/([一-龥])[,，](?=\d)/g,'$1:');
- let found={},ind=Object.keys(templates).find(x=>text.includes(x));
- for(let [re,n] of [[/咖啡|奶茶|餐厅|餐饮|饭店/,'餐饮门店'],[/工厂|生产线|制造|加工厂/,'工业制造'],[/软件|互联网|SaaS/i,'互联网软件'],[/光伏|风电/,'新能源'],[/零售|超市/,'商业零售'],[/房产|楼盘/,'房地产'],[/公路|桥梁/,'基础设施']])if(re.test(text))ind=n;
- let p=preset(ind||'通用项目');
- const num='[ \\t：:=为约人民币]*([0-9]+(?:\\.[0-9]+)?)[ \\t]*(亿|万|千|元|%)?';
- function grab(k,s,money=false,scale=1){let a=text.match(new RegExp('(?:'+s+')'+num));if(!a)return;let v=+a[1]*scale;if(money)v*=({'亿':10000,'万':1,'千':.1,'元':.0001})[a[2]]||1;else if(k==='qty')v*=({'万':1e4,'千':1e3,'亿':1e8})[a[2]]||1;if(Number.isFinite(v))found[k]=v}
- for(let k of Object.keys(course))if(typeof course[k]==='number')grab(k,label[k],unit[k]==='万元');
- grab('cap','预算|投资额|建设投资|总投资|投资(?!回收)',true);grab('qty','年产量?|年销量|年客流量');grab('price','售价|单价|客单价',true);grab('mat','单位材料成本|单位成本',true);grab('fixed','年租金|年固定成本',true);grab('wages','年人工|工资福利',true);grab('loan','贷款比例|借款比例|贷款占比');grab('rate','借款利率|贷款利率');grab('discount','折现率|基准收益率');grab('years','运营期|经营期');grab('build','建设期');grab('equity','自有资金|自筹',true);
- if(/建设投资(?:合计)?[ ：:=为约]*\d/.test(text))grab('cap','建设投资(?:合计)?',true);
- let lim=text.match(/([\d.]+)\s*年内(?:收回|回本)/);if(lim)found.limit=+lim[1];
- let customers=text.match(/(?:日均|每日|每天)(?:客流量?|销售|卖出)?[ ：约]*(\d+)(?:人|杯|单|笔)/),days=text.match(/(?:营业|经营)(\d+)天/);
- if(customers)found.qty=+customers[1]*(days?+days[1]:365);
- if(!found.fixed)grab('fixed','月租金?|每月租金',true,12);
- if(!found.wages)grab('wages','每月人工|月工资合计',true,12);
- if(found.cap&&found.cap<.01)delete found.cap;
- if(found.equity!=null&&found.cap)found.loan=Math.max(0,100-found.equity*100/found.cap);delete found.equity;
- if(found.build<=10)found.spend=Array(Math.max(1,Math.floor(found.build))).fill(100/Math.max(1,Math.floor(found.build))).join(',');
- if(found.years)found.term=Math.min(found.years,found.term||p.term);
- let name=text.match(/项目名称[：:\s]+([^\n，。]{2,35})/);found.name=name?name[1]:text.trim().split(/[\n，。]/)[0].slice(0,30)||p.name;
- let result={...p,...found,source:'本地提取 · '+Object.keys(found).map(k=>label[k]).join('、')+'。其余为'+p.industry+'模板假设，待核实'+(customers&&!days?'。按每年营业 365 天折算':'')};
- if(text.length<=1500){
-  const s={};
-  let site=text.match(/(?:选址|建设地点|项目地点|地点)[在为 ：:]*([^，,。；;\n]{2,35})/);
-  if(site)result.location=site[1];
-  let quantity=text.match(/(?:首年需求|首年订单|首年预计销量)[量为 ：:约]*(\d+(?:\.\d+)?)\s*(万|千)?/);
-  let growth=text.match(/需求年增长[率为 ：:约]*(-?\d+(?:\.\d+)?)\s*%/);
-  let headcount=text.match(/(?:定员|员工|聘用|招聘|雇用|团队)[共为 ：:约]*(\d+)\s*人/);
-  let salary=text.match(/(?:人均年薪|人均年工资)[酬为 ：:约]*(\d+(?:\.\d+)?)\s*(万|元)/);
-  if(quantity)s.demand=String(+quantity[1]*({万:10000,千:1000}[quantity[2]]||1));
-  if(quantity&&growth&&Math.abs(+growth[1])<=100)s.trend=growth[1];
-  if(headcount&&salary){
-   s.staff=headcount[1];s.salary=String(+salary[1]/(salary[2]==='元'?10000:1));result.wages=s.staff*s.salary
-  }
-  if(/年租金|月租金|每月租金/.test(text)&&found.fixed!=null)s.rent=String(found.fixed);
-  if(Object.keys(s).length){
-   result.study=s;
-   result.source+='。从描述提取'+[s.demand?'需求':'',s.staff?'用工':'',s.rent?'租金':''].filter(Boolean).join('、')+'，详见可研分析。'
-  }
+// 每个候选先统一单位，再去重。资料正文仅在本次导入期间使用。
+const inputNames={daily:'日均销量',openDays:'年营业天数',staff:'定员',salary:'人均年薪（万元）',demand:'首年需求',trend:'需求年增长率',equity:'自有资金（万元）'};
+const coreKeys=['cap','price','qty','fixed','wages','mat','loan','rate','years','build','discount','load'];
+const aliases={
+ daily:'(?:日均|每日|每天|一天|日销)(?:预计|平均)?(?:客流量?|销量|销售|卖出?|售出|接待|可售|能卖)?',
+ openDays:'(?:全年|每年|一年|年)?(?:营业|经营|开店)(?:天数)?',
+ qty:'年产量?|年销量|年销售量|年客流量|年订单量',price:'售价|单价|客单价|每杯售价|每杯价格',
+ fixed:'年租金?|年固定成本|每年租金?|月租金?|每月租金?|每月房租|房租每月|月房租|房租每个月',
+ wages:'年人工(?:成本)?|工资福利|每月人工(?:成本)?|月工资合计|月人工(?:成本)?',mat:'单位材料成本|单位成本|每杯成本',
+ cap:'投资额|建设投资|投资(?!回收)',budget:'总预算|预算|总投资',
+ maxDebt:'(?:贷款|借款|负债)(?:比例|占比|率)?(?:不超过|最高|上限)',minIRR:'(?:内部收益率|IRR)(?:至少|不低于|达到)',
+ loan:'贷款比例|借款比例|贷款占比',rate:'借款利率|贷款利率',discount:'折现率|基准收益率',
+ years:'经营期',equity:'自有资金|自筹资金|自筹',staff:'定员|员工|聘用|招聘|雇用|团队',
+ salary:'人均年薪酬?|人均年工资',demand:'首年需求|首年订单量?|首年预计销量',trend:'需求年增长率?'
+};
+function readText(text){return extractProject([{name:'项目描述',text}]).project}
+function extractProject(parts,choices={}){
+ const money={亿:10000,万:1,千:.1,元:.0001},amount={亿:1e8,万:1e4,千:1e3};
+ const candidates={},conflicts={},fields={},chosen={},warnings=[];
+ const rules={...aliases};
+ for(const k of Object.keys(course))if(typeof course[k]==='number')rules[k]=[label[k],rules[k]].filter(Boolean).join('|');
+ const regexes=Object.entries(rules).map(([k,r])=>[k,new RegExp('(?:'+r+')(?:上限|不超过|控制在)?[ \\t：:=为约人民币￥]*(\\d+(?:\\.\\d+)?)[ \\t]*(亿|万|千|元|%)?','gi')]);
+ let text='',industry='',count=0;
+ function add(k,v,source,kind='用户提供',u=''){
+  if(!Number.isFinite(v))throw Error('数值无效，请检查 '+source);
+  v=+v.toPrecision(13);
+  let list=candidates[k]??=[];
+  const same=list.find(x=>x.v===v&&(!u||!x.u||x.u===u));
+  if(same){if(!same.source.includes(source)&&same.source.length<220)same.source+='、'+source;return}
+  if(list.length>=30)throw Error((label[k]||inputNames[k])+' 候选过多，请精简资料');
+  list.push({v,source,kind,u})
  }
- let req={},budget=text.match(/(?:总预算|预算|总投资)(?:上限|不超过|控制在|为|约|[ ：:])*([\d.]+)\s*(亿|万|千|元)?/);
- if(lim)req.maxPay=+lim[1];
- let loanLimit=text.match(/(?:贷款|借款|负债)(?:比例|占比|率)?(?:不超过|最高|上限)\s*([\d.]+)\s*%/);
- let yieldLimit=text.match(/(?:内部收益率|IRR)(?:至少|不低于|达到)\s*([\d.]+)\s*%/i);
- if(loanLimit){req.maxDebt=Math.min(100,+loanLimit[1]);result.loan=Math.min(result.loan,req.maxDebt)}
- if(yieldLimit)req.minIRR=+yieldLimit[1];
- if(budget){
- let limit=Number(budget[1])*({'亿':10000,'万':1,'千':.1,'元':.0001}[budget[2]]||1);
- if(limit>0&&limit<1e10){
- req.budget=limit;
- if(!/建设投资(?:合计)?[ ：:=为约]*\d/.test(text)&&!Object.keys(validate(result)).length){
- let lo=0,hi=limit;
- for(let i=0;i<48;i++){let cap=(lo+hi)/2;if(calc({...result,cap},true).total<=limit)lo=cap;else hi=cap}
- if(lo>.0001){result.cap=Math.floor(lo*1e6)/1e6;result.source+='。已从预算预留利息和流动资金'}
- else result.source+='。仅流动资金等需求已可能超出预算，请核实规模';
- }}
+ for(const part of parts){
+  const t=part.text.normalize('NFKC')
+   .replace(/\((亿元|万元|元|%|天|年|件|杯|单|人)(?:\/[^)]{1,6})?\)[ \t,:]*(\d+(?:\.\d+)?)(?![\d.])/g,' $2$1')
+   .replace(/(\d),[ \t]*(万元|元|天|件|杯|单|人|%)(?=\s|,|$)/g,'$1$2')
+   .replace(/(\d),(?=\d{3}(?:[.,\s万亿千元吨件]|$))/g,'$1').replace(/([一-龥]),(?=\d)/g,'$1:').replace(/[一二三四五六七八九十](?=年内?(?:收回|回本))/g,(n,i,s)=>i&&/[一二三四五六七八九十]/.test(s[i-1])?n:String('〇一二三四五六七八九十'.indexOf(n)));
+  text+=t+'\n';
+  const source=part.name.slice(0,170);
+  let before=count;
+  for(const [k,re] of regexes)for(const hit of t.matchAll(re)){
+   const suffix=t.slice(hit.index+hit[0].length).trimStart();
+   if(k==='daily'&&!/^(人|杯|单|笔|件|份|台|辆)/.test(suffix))continue;
+   if(k==='openDays'&&!/^天/.test(suffix)&&!hit[0].includes('天数'))continue;
+   if(k==='qty'&&t[hit.index-1]==='首')continue;
+   if(k==='loan'&&/建设借款上限/.test(hit[0]))continue;
+   if(k==='years'&&/^天/.test(suffix))continue;
+   if(k==='cap'&&t[hit.index-1]==='总')continue;
+   if(k==='loan'&&/上限|不超过/.test(hit[0]))continue;
+   const monthly=['fixed','wages'].includes(k)&&hit[0].includes('月');
+   const currency=unit[k]==='万元'||['salary','equity'].includes(k);
+   const missing=currency&&!hit[2];
+   let v=+hit[1];
+   if(currency)v*=money[hit[2]]||1;
+   if(['daily','qty','demand'].includes(k))v*=amount[hit[2]]||1;
+   let u=['daily','qty'].includes(k)?suffix.match(/^(人|杯|单|笔|件|份|台|辆)/)?.[0]:'';
+   add(k,monthly?v*12:v,source+' · '+hit[0].trim()+(u||'')+(missing?'（未写单位，暂按万元）':'')+(monthly?' × 12 个月':''),missing?'单位待核':monthly?'自动计算':'用户提供',u);
+   count++
+  }
+  for(const h of t.matchAll(/(\d+(?:\.\d+)?)\s*年内?(?:收回|回本)/g)){add('maxPay',+h[1],source+' · '+h[0]);count++}
+  if(before===count&&part.name!=='项目描述'&&part.text.trim()&&warnings.length<5)warnings.push(source)
  }
+ function pick(k){
+  const list=candidates[k];if(!list)return;
+  const i=choices[k];
+  if(list.length>1&&!list[i])conflicts[k]=list;
+  const x=list[i]||list[0];
+  chosen[k]=x.v;fields[k]={...x,source:x.source+(list.length>1&&list[i]?'（已选定）':'')}
+ }
+ for(const k of Object.keys(candidates))if(!['qty','wages'].includes(k))pick(k);
+ const f=chosen;
+ if(!conflicts.openDays&&f.openDays!=null&&(!Number.isInteger(f.openDays)||f.openDays<1||f.openDays>366))throw Error('年营业天数需为 1 至 366 的整数');
+ if(f.daily!=null&&!conflicts.openDays&&!conflicts.daily){
+  const days=f.openDays??365;
+  if(!fields.openDays)fields.openDays={v:365,kind:'模板估算',source:'未提供营业天数，暂按全年营业'};
+  add('qty',f.daily*days,fields.daily.source+' × '+days+' 天（'+(fields.openDays.source)+'）','自动计算',fields.daily.u)
+ }
+ if(f.staff!=null&&f.salary!=null&&!conflicts.staff&&!conflicts.salary)add('wages',f.staff*f.salary,fields.staff.source+' × '+fields.salary.source,'自动计算');
+ pick('qty');pick('wages');
+ industry=Object.keys(templates).find(x=>text.includes(x));
+ for(const [re,n] of [[/咖啡|奶茶|餐厅|餐饮|饭店/,'餐饮门店'],[/工厂|生产线|制造|加工厂/,'工业制造'],[/软件|互联网|SaaS/i,'互联网软件'],[/光伏|风电/,'新能源'],[/零售|超市/,'商业零售'],[/房产|楼盘/,'房地产'],[/公路|桥梁/,'基础设施']])if(re.test(text)){industry=n;break}
+ const result=preset(industry||'通用项目'),req={},s={};
+ for(const [k,v] of Object.entries(f)){
+  if(Object.hasOwn(course,k))result[k]=v;
+  if(['budget','maxDebt','minIRR','maxPay','minDS'].includes(k))req[k]=v
+ }
+ if(fields.qty?.u)result.unit=fields.qty.u;
+ if(f.demand!=null){s.demand=String(f.demand);if(f.trend!=null&&f.trend<=100)s.trend=String(f.trend)}
+ if(f.staff!=null&&f.salary!=null&&Math.abs(f.staff*f.salary-f.wages)<1e-7){s.staff=String(f.staff);s.salary=String(f.salary)}
+ if(f.fixed!=null&&/租/.test(fields.fixed.source))s.rent=String(f.fixed);
+ if(Object.keys(s).length)result.study=s;
+ if(f.maxPay!=null)result.limit=f.maxPay;
+
+ if(f.maxDebt!=null){req.maxDebt=Math.min(100,f.maxDebt);if(f.loan==null)result.loan=Math.min(result.loan,req.maxDebt)}
+ if(f.equity!=null&&(f.cap||f.budget)&&f.loan==null){
+  result.loan=Math.max(0,100-f.equity*100/(f.cap||f.budget));
+  fields.loan={kind:'自动计算',v:result.loan,source:'按自有资金与'+(f.cap?'建设投资':'预算')+'折算'}
+ }
+ if(f.build<=10&&Number.isInteger(f.build))result.spend=Array(Math.max(1,f.build)).fill(100/Math.max(1,f.build)).join(',');
+ if(f.years)result.term=Math.min(f.years,result.term||f.years);
+ result.name=text.match(/项目名称[：:\s]+([^\n,，。]{2,35})/)?.[1]||text.trim().split(/[\n,，。]/)[0].slice(0,30)||result.name;
+ let loc=text.match(/(?:选址|建设地点|项目地点|地点)[在为 ：:]*([^,，。；;\n]{2,35})/);
+ if(loc)result.location=loc[1];
+ result.source='本地提取 · '+count+' 处数字匹配。缺失参数按'+result.industry+'模板估算，待核实';
+ if(f.daily!=null&&!f.openDays)result.source+='。未填营业天数，按 365 天折算';
+ if(warnings.length)result.source+='。未识别到参数的资料片段包括 '+warnings.join('、');
+ if(req.budget>0&&req.budget<1e10&&f.cap==null&&!Object.keys(validate(result)).length){
+  let lo=0,hi=req.budget;
+  for(let i=0;i<48;i++){let cap=(lo+hi)/2;if(calc({...result,cap},true).total<=req.budget)lo=cap;else hi=cap}
+  if(lo>.0001){
+   result.cap=Math.floor(lo*1e6)/1e6;
+   fields.cap={v:result.cap,kind:'自动计算',source:fields.budget.source+'，扣除建设期利息与流动资金'};
+   result.source+='。已从预算预留利息和流动资金'
+  }else result.source+='。仅流动资金等需求已可能超出预算，请核实规模'
+ }
+ for(const k of coreKeys)if(!fields[k])fields[k]={kind:'模板估算',v:result[k],source:result.industry+'模板，待核实'};
+ result.trace={fields,count,days:f.openDays??(f.daily!=null?365:null)};
  result.constraints=req;
- return result
+ return {project:result,conflicts}
 }
