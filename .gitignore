@@ -1,0 +1,11 @@
+node_modules/
+*.log
+.env*
+__pycache__/
+*.zip
+*.pdf
+*.docx
+*.xlsx
+*.json
+*.key
+.DS_Store
